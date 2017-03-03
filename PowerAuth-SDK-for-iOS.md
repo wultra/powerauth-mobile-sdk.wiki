@@ -1,0 +1,753 @@
+## Table of Contents
+
+- [SDK Installation](#installation)
+- [SDK Configuration](#configuration)
+- [Device Activation](#activation)
+- [Requesting Device Activation Status](#requesting-activation-status)
+- [Request Data Signing](#data-signing)
+- [Password Change](#password-change)
+- [Touch ID Setup](#touch-id-setup)
+- [Device Activation Removal](#activation-removal)
+- [End-To-End Encryption](#end-to-end-encryption)
+- [Secure Vault](#secure-vault)
+- [Common SDK Tasks](#common-sdk-tasks)
+- [Additional Features](#additional-features)
+
+## Installation
+
+This chapter describes how to get PowerAuth SDK for iOS up and running in your app.
+
+### Cloning the Github Repository
+
+First, you need to clone the repository and required submodules.
+
+```sh
+git clone --recurse-submodules \
+    https://github.com/lime-company/lime-security-powerauth-mobile.git
+```
+
+### Adding the SDK in Your Project
+
+Drag'n'drop the `${POWERAUTH_DIR}/proj-xcode/PowerAuthLib.xcodeproj` file to some appropriate group in your iOS app project. Make sure to just create a reference, do not copy the file in your project - keep PowerAuth 2.0 repository separated.
+
+[[images/ios_manual_01_dragndrop_lib.png]]
+
+### Add Custom Path in Xcode
+
+In order to be able to reference PowerAuth SDK in your iOS project, add a "custom path" to your Xcode preferences.
+
+1. Open `Xcode > Preferences`.
+2. Select the `Locations` tab.
+3. Select the `Custom Paths` subtab.
+4. Click the `+` icon in the bottom
+5. Create a path called `POWERAUTH_PATH`, with display name `PowerAuth SDK Path` and path pointing to the `${POWERAUTH_DIR}/proj-xcode` folder.
+
+The result should look close to this:
+
+[[images/ios_manual_02_custom_path.png]]
+
+### Setting Header Search Paths
+
+Select the project node in the Projects window and then, select your app project in `Build Settings`. In the project options, search for `Header Search Paths`. Add `$(POWERAUTH_PATH)` value to `Header Search Paths` and make sure to select `recursive`.
+
+[[images/ios_manual_03_header_search.png]]
+
+### Disabling Bitcode
+
+When the `Enable Bitcode` option is set to `YES`, your application is build to LLVM IR (intermediate representation) rather than to the final executable binary. Later, the final binary is built in the Apple cloud for various architectures. As a result of this process, you are not in control of what actually goes in your binary. Any application with high security requirements cannot accept this proposition. As a result, PowerAuth SDK for iOS cannot be built with `Enable Bitcode` option enabled.
+
+To disable Bitcode, go to your project `Build Settings`, search for `Enable Bitcode` option and set value to `NO`.
+
+[[images/ios_manual_04_bitcode.png]]
+
+### Adding Build Dependencies
+
+Open your app target settings and select the `Build Phases` tab.
+
+Add following item in `Target Dependencies` section:
+
+- `PowerAuth2`
+
+Then, add following items in `Link Binary With Libraries`:
+
+- `libc++.tbd`
+- `libcc7-ios.a`
+- `libPowerAuth2.a`
+
+[[images/ios_manual_05_dependencies.png]]
+
+### Force Bridging Header in Swift Projects
+
+PowerAuth SDK for iOS is written in Objective-C. We decided to stick with this language because of its better integration with low-level C++ code. As a result, you need to use "bridging header" in case your project uses Swift. In case you do not have a bridging header yet, add a dummy Objective-C file to your project and Xcode will generate the correct file for you.
+
+To add a dummy Objective-C file to your project and generate the bridging header:
+
+1. Select `File > New > File`.
+2. Chose `Objective-C File` in `iOS` scope.
+3. Chose any name, for example `TempFile` of an `Empty file` type.
+4. Click `Next` and confirm the path in your project by clicking `Create`.
+5. When prompted, click `Create Bridging Header`.
+6. Delete the `TempFile.m` file from your project (you can move it to trash).
+
+[[images/ios_manual_06_bridging_header.png]]
+
+You should now have a new file called `${YOUR_PROJECT_NAME}-Bridging-Header.h`. Add following import to it:
+
+```objc
+#import "PowerAuthSDK.h"
+```
+
+From now on, you can use `PowerAuthSDK` class in your project.
+
+## Configuration
+
+In order to be able to configure your `PowerAuthSDK` instance, you need following values from the PowerAuth 2.0 Server:
+
+- `APP_KEY` - Application key, that binds activation with specific application.
+- `APP_SECRET` - Application secret, that binds activation with specific application.
+- `KEY_MASTER_SERVER_PUBLIC` - Master Server Public Key, used for non-personalized encryption and server signature verification.
+
+Also, you need to specify your instance ID (by default, this can be for example an app bundle ID). This is because one application may use more than one custom instances of `PowerAuthSDK` and identifier is the way to distinguish these instances while working with Keychain data.
+
+Finally, you need to know the location of your [PowerAuth 2.0 Standard RESTful API](https://github.com/lime-company/lime-security-powerauth/wiki/Standard-RESTful-API) endpoints. Tha path should contain everything that goes before the `/pa/**` prefix of the API endpoints.
+
+To sum it up, in order to configure `PowerAuthSDK` default instance, add following code to your application delegate:
+
+```swift
+func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
+
+    // Prepare the configuration
+    let configuration = PowerAuthConfiguration()
+    configuration.instanceId = Bundle.main.bundleIdentifier ?? ""
+    configuration.appKey = "sbG8gd...MTIzNA=="
+    configuration.appSecret = "aGVsbG...MTIzNA=="
+    configuration.masterServerPublicKey = "MTIzNDU2Nz...jc4OTAxMg=="
+    configuration.baseEndpointUrl = "https://localhost:8080/demo-server"
+
+    // Configure default PowerAuthSDK instance
+    PowerAuthSDK.initSharedInstance(configuration)
+
+    return true
+}
+```
+
+## Activation
+
+After you configure the SDK instance, you are ready to make your first activation.
+
+### Activation via Activation Code
+
+The original activation method uses a one-time activation code generated in PowerAuth 2.0 Server. To create an activation using this method, some external application (Internet banking, ATM application, branch / kiosk application) must generate an activation code for you and display it (as a text or in a QR code).
+
+Use following code to create an activation once you have an activation code:
+
+```swift
+// Call reset to clear any pending activation data from previous attempts
+PowerAuthSDK.sharedInstance().reset()
+
+let deviceName = "Petr's iPhone 7" // or UIDevice.current.name
+let activationCode = "12345-67890-12345-67890" // let user type or QR-scan this value
+
+// Create a new activation with given device name and activation code
+PowerAuthSDK.sharedInstance().createActivation(withName: deviceName, activationCode: activationCode) { (fingerprint, error) in
+
+    if (error == nil) {
+        // No error occurred, proceed to credentials entry (PIN prompt, Enable Touch ID switch, ...) and commit
+        // The 'fingerprint' value represents the device public key - it may be used as visual confirmation
+    } else {
+        // Error occurred, report it to the user
+    }    
+
+}
+```
+
+### Activation via Custom Credentials
+
+You may also create an activation using any custom login data - it can be anything that server can use to obtain user ID to associate with a new activation. Since the credentials are custom, the endpoint that handles the custom activation must be set (standard RESTful API cannot be used).
+
+Use following code to create an activation using custom credentials:
+
+```swift
+// Call reset to clear any pending activation data from previous attempts
+PowerAuthSDK.sharedInstance().reset()
+
+// Create a new activation with given device name and custom login credentials
+let deviceName = "Petr's iPhone 7" // or UIDevice.current.name
+let credentials = [
+    "username": "john.doe@example.com",
+    "password": "YBzBEM"
+]
+let url = URL(string: "https://localhost:8080/demo-server/session/login")
+
+PowerAuthSDK.sharedInstance().createActivation(withName: deviceName, identityAttributes: credentials, url: url!) { (fingerprint, error) in
+    if (error == nil) {
+        // No error occurred, proceed to credentials entry (PIN prompt, Enable Touch ID switch, ...) and commit
+        // The 'fingerprint' value represents the device public key - it may be used as visual confirmation
+    } else {
+        // Error occurred, report it to the user
+    }
+}
+```
+
+Note that by using weak identity attributes to create an activation, the resulting activation is confirming a "blurry identity". This may greately limit the legal weight and usability of a signature. We recommend using a strong identity verification before an activation can actually be created.
+
+### Commiting Activation Data
+
+After you create an activation using one of the methods mentioned above, you need to commit the activaion - to use provided user credentials to store the activation data on the device. Use following code to do this.
+
+```swift
+do {
+    try PowerAuthSDK.sharedInstance().commitActivation(withPassword: "1234")
+} catch _ {
+    // happens only in case SDK was not configured or activation is not in state to be commited
+}
+```
+
+This code has created activation with two factors: possession (key stored using a key derived from a device fingerprint) and knowledge (password, in our case a simple PIN code). If you would like to enable Touch ID support at this moment, use following code instead of the one above:
+
+```swift
+do {
+    let auth = PowerAuthAuthentication()
+    auth.usePossession = true
+    auth.usePassword   = "1234"
+    auth.useBiometry   = true
+
+    try PowerAuthSDK.sharedInstance().commitActivation(with: auth)
+} catch _ {
+    // happens only in case SDK was not configured or activation is not in state to be commited
+}
+```
+
+## Requesting Activation Status
+
+To obtain a detailed activation status information, use following code:
+
+```swift
+// Check if there is some activation on the device
+if (PowerAuthSDK.sharedInstance().hasValidActivation()) {
+
+    // If there is an activation on the device, check the status with server
+    PowerAuthSDK.sharedInstance().fetchActivationStatus() { (status, customObject, error) in
+
+        // If no error occurred, process the status
+        if (error == nil) {
+
+            // Activation state: .created, .otp_Used, .blocked, .removed
+            let state: PA2ActivationState = status.state
+
+            // Failed login attempts, remaining = max - current
+            let currentFailCount = status.failCount
+            let maxAllowedFailCount = status.maxFailCount
+            let remainingFailCount = maxAllowedFailCount - currentFailCount
+
+            // Custom object contains any proprietary server specific data
+
+
+        } else {
+            // Network error occurred, report it to the user
+        }
+
+    }
+
+} else {
+    // No activation present on device
+}
+```
+
+## Data Signing
+
+The main feature of PowerAuth 2.0 protocol is data signing. PowerAuth 2.0 has two types of signatures:
+
+- **Symmetric Multi-Factor Signature**: Suitable for most operations, such as login, new payment or confirming changes in settings.
+- **Asymmetric Private Key Signarture**: Suitable for documents, where strong one sided signature is desired.
+
+### Symmetric Multi-Factor Signature
+
+To sign request data, you need to first obtain user credentials (password, PIN code, Touch ID scan) from the user. The task of obtaining the user credentials is used in more use-cases covered by the SDK. The core class is `PowerAuthAuthentication`, that holds information about used authentication factors:
+
+```swift
+// 2FA signature, uses device related key and user PIN code
+let auth = PowerAuthAuthentication()
+auth.usePossession = true
+auth.usePassword   = "1234"
+auth.useBiometry   = false
+```
+
+When signing `POST`, `PUT` or `DELETE` requests, use request body bytes (UTF-8) as request data and following code:
+
+```swift
+// 2FA signature, uses device related key and user PIN code
+let auth = PowerAuthAuthentication()
+auth.usePossession = true
+auth.usePassword   = "1234"
+auth.useBiometry   = false
+
+// Sign POST call with provided data made to URI with custom identifier "/payment/create"
+do {
+    let signature = try PowerAuthSDK.sharedInstance().requestSignature(with: auth, method: "POST", uriId: "/payment/create", body: requestBodyData)
+    let httpHeaderKey = signature.key
+    let httpHeaderValue = signature.value
+} catch _ {
+    // In case of invalid configuration, invalid activation state or currupted state data
+}
+```
+
+When signing `GET` requests, use the same code as above with normalized request data as described in specification, or (preferrably) use the following helper method:
+
+```swift
+// 2FA signature, uses device related key and user PIN code
+let auth = PowerAuthAuthentication()
+auth.usePossession = true
+auth.usePassword   = "1234"
+auth.useBiometry   = false
+
+// Sign GET call with provided query parameters made to URI with custom identifier "/payment/create"
+let params = [
+    "param1": "value1",
+    "param2": "value2"
+]
+
+do {
+    let signature = try PowerAuthSDK.sharedInstance().requestGetSignature(with: auth, uriId: "/payment/create", params: params)
+    let httpHeaderKey = signature.key
+    let httpHeaderValue = signature.value
+} catch _ {
+    // In case of invalid configuration, invalid activation state or currupted state data
+}
+```
+
+### Asymmetric Private Key Signature
+
+Asymmetric Private Key Signature uses a private key stored in the PowerAuth 2.0 secure vault. In order to unlock the secure vault and retrieve the private key, user has to be first authenticated using a symmetric multi-factor signature with at least two factors. This mechanism protects the private key on the device - server plays a role of a "doorkeeper" and holds the vault unlock key.
+
+This process is completely transparent on the SDK level. To compute an asymmetric private key signature, request user credentials (password, PIN, Touch ID scan) and use following code:
+
+```swift
+// 2FA signature, uses device related key and user PIN code
+let auth = PowerAuthAuthentication()
+auth.usePossession = true
+auth.usePassword   = "1234"
+auth.useBiometry   = false
+
+// Unlock the secure vault, fetch the private key and perform data signing
+PowerAuthSDK.sharedInstance().signData(withDevicePrivateKey: auth, data: data) { (signature, error) in
+    if (error == nil) {
+        // Send data and signature to the server
+    } else {
+        // Authentication or network error
+    }
+}
+```
+
+## Password Change
+
+Since the device does not know the password and is unable to verify the password without the help of the server side, you need to first call an endpoint that verifies a signature computed with the password. SDK offers two ways to do that.
+
+The safe, but typically slower way is to use following code:
+
+```swift
+// Change password from "oldPassword" to "newPassword".
+PowerAuthSDK.sharedInstance().changePassword(from: "oldPassword", to: "newPassword") { (error) in
+    if (error == nil) {
+        // Password was changed
+    } else {
+        // Error occurred
+    }
+}
+```
+
+This method calls `/pa/vault/unlock` under the hood with a 2FA signature with provided original password to verify the password correctness.
+
+However, using this method does not usually fit to the typical UI workflow of a password change. The method may be used in cases where old password and new password are on a signle screen, and therefore are both available at the same time. In most mobile apps, however, user first visits a screen to enter an old password and then (if the password is OK), the user proceeds to the two-screen flow of a new password setup (select password, confirm password). In other words, the workflow works like this:
+
+1. Show a screen to enter old password.
+2. Check old password using your custom code and custom endpoint, for example `/signature/validate`.
+3. If the signature is OK, let user chose and confirm a new password.
+4. Change the password by "recrypting" the activation data.
+
+For this purpose, you can use following code:
+
+```swift
+// Ask for old password
+let oldPassword = "1234"
+
+// YOUR CUSTOM CODE TO VALIDATE SIGNATURE
+let auth = PowerAuthAuthentication()
+auth.usePossession = true
+auth.usePassword   = oldPassword
+auth.useBiometry   = false
+self.httpClient.validateSignature(auth, "/custom/validate/signature") { (error) in
+    if (error == nil) {
+        // Proceed to the new password setup
+    } else {
+        // Retry entering an old password
+    }
+}
+
+// ...
+
+// Ask for new password
+let newPassword = "2468"
+
+// Change the password locally
+PowerAuthSDK.sharedInstance().unsafeChangePassword(from: oldPassword, to: newPassword)
+```
+
+**Now, beware!** Since the device does not know the actual old password, you need to make sure that the old password is validated before you use it in `unsafeChangePassword`. In case you provide a wrong old password, it will be used to decrypt the original data and these data will be encrypted using a new password. As a result, the activation data will be broken and irreversibly lost.
+
+## Touch ID Setup
+
+PowerAuth SDK for iOS provides an abstraction on top of the base Touch ID support. While the authentication / data signing itself is nicely and transparently embedded in `PowerAuthAuthentication` object used in [regular request signing](#data-signing), other Touch ID related processes require their own API.
+
+### Check Touch ID Status
+
+You have to check for Touch ID on three levels:
+
+- **System Availability**: If Touch ID is present on the system and if iOS version is 9+.
+- **Activation Availability**: If biometry factor data are available for given activation.
+- **Application Availability**: If user decided to use Touch ID for given app. _(optional)_
+
+PowerAuth SDK for iOS provides code for first two of these checks.
+
+To check if you can use Touch ID on the system, use following code from `PA2Keychain` class:
+
+```swift
+// Is Touch ID available and iOS version 9+?
+let canUseTouchId = PA2Keychain.canUseTouchId()
+```
+
+To check if given activation has biometry factor related data available, use following code:
+
+```swift
+// Does activation have biometric factor related data in place?
+let hasBiometryFactor = PowerAuthSDK.sharedInstance().hasBiometryFactor()
+```
+
+The last check is fully under your control. By keeping the Touch ID settings flag, for example a `BOOL` in `NSUserDefaults`, you are able to show expected user Touch ID status (in disabled state, though) even in the case Touch ID is not enabled or when no fingers are enrolled on the device.
+
+### Enable Touch ID
+
+In case an activation does not yet have biometry related factor data and you would like to enable Touch ID support, device must first retrieve the original private key from the secure vault for the purpose of key derivation. As a result, you have to use successful 2FA with password to enable Touch ID support.
+
+Use following code to enable biometric authentication using Touch ID:
+
+```swift
+// Establish biometric data using provided password
+PowerAuthSDK.sharedInstance().addBiometryFactor("1234") { (error) in
+    if (error == nil) {
+        // Everything went OK, Touch ID is ready to be used
+    } else {
+        // Error occurred, report it to user
+    }
+}
+```
+
+### Disable Touch ID
+
+You can remove biometry related factor data used by Touch ID support by simply removing the related key locally, using this one-liner:
+
+```swift
+// Remove bimetric data
+PowerAuthSDK.sharedInstance().removeBiometryFactor()
+```
+
+## Activation Removal
+
+You can remove activation using several ways - the choice depends on a desired behavior.
+
+### Simple Device-Only Removal
+
+You can clear activation data anytime from Keychain. The benefit of this method is that it does not require help from server and user does not have to be logged in. The issue with this removal method is simple: The activation still remains active on the server side. This, however, does not have to be an issue in your case.
+
+To remove only data related to PowerAuth SDK for iOS, use `PA2Keychain` class:
+
+```swift
+// Obtain the shared PA2Keychain configuration
+let keychainConfiguration = PA2KeychainConfiguration.sharedInstance()
+
+// Obtain Keychain instances used internally by PowerAuth 2.0 SDK
+let keychainStatus   = PA2Keychain(identifier: keychainConfiguration.keychainInstanceName_Status)
+let keychainShared   = PA2Keychain(identifier: keychainConfiguration.keychainInstanceName_Possession)
+let keychainBiometry = PA2Keychain(identifier: keychainConfiguration.keychainInstanceName_Biometry)
+
+// Delete all data from the Keychain instances
+keychainStatus.deleteAllData()
+keychainShared.deleteAllData()
+keychainBiometry.deleteAllData()
+```
+
+### Removal via Authenticated Session
+
+In case your server uses an authenticated session for keeping user logged in, you can combine the previous method with calling your proprietary endpoint that removes activation for currently logged in user. The advantage of this method is that activation does not remain active on the server. The issue is that user has to be logged in (the session must be active and must have activation ID stored) and that you have to publish your own method for the purpose of this use case.
+
+The code for this activation removal method is as follows:
+
+```swift
+// Use custom call to proprietary server endpoint to remove activation.
+// User must be logged in at this moment, so that session can find
+// associated activation ID
+self.httpClient.post(null, "/custom/activation/remove") { (error) in
+    if (error == nil) {
+        // Obtain the shared PA2Keychain configuration
+        let keychainConfiguration = PA2KeychainConfiguration.sharedInstance()
+
+        // Obtain Keychain instances used internally by PowerAuth 2.0 SDK
+        let keychainStatus   = PA2Keychain(identifier: keychainConfiguration.keychainInstanceName_Status)
+        let keychainShared   = PA2Keychain(identifier: keychainConfiguration.keychainInstanceName_Possession)
+        let keychainBiometry = PA2Keychain(identifier: keychainConfiguration.keychainInstanceName_Biometry)
+
+        // Delete all data from the Keychain instances
+        keychainStatus.deleteAllData()
+        keychainShared.deleteAllData()
+        keychainBiometry.deleteAllData()
+    } else {
+        // Report error
+    }
+}
+
+```
+
+### Removal via Signed Request
+
+PowerAuth 2.0 Standard RESTful API has a default endpoint `/pa/activation/remove` for an activation removal. This endpoint uses a signature verification for looking up the activation to be removed. The benefit of this method is that it is already present in both PowerAuth SDK for iOS and PowerAuth 2.0 Standard RESTful API - nothing has to be programmed. Also, user does not have to be logged in to use it. However, user has to authenticate using 2FA with either password or Touch ID.
+
+Use following code for an activation removal using signed request:
+
+```swift
+// 2FA signature, uses device related key and user PIN code
+let auth = PowerAuthAuthentication()
+auth.usePossession = true
+auth.usePassword   = "1234"
+auth.useBiometry   = false
+
+// Remove activation using provided authentication object
+PowerAuthSDK.sharedInstance().removeActivation(with: auth) { (error) in
+    if (error == nil) {
+        // OK, activation was removed
+    } else {
+        // Report error to user
+    }
+}
+```
+
+## End-To-End Encryption
+
+Currently, PowerAuth SDK for iOS has support for non-personalized (application key specific) encryption. You can use it to send encrypted data payload to server. Server has to be able to handle encrypted payload (decrypt request, encrypt response).
+
+Encryption is technically carried out using an `PA2Encryptor` subclasses. Encryptors for given purpose are build using an `PA2EncryptorFactory` instance. You can easily obtain an encryptor factory right from the `PowerAuthSDK` shared instance, like so:
+
+```swift
+// Obtain the default encryptor factory
+let encryptorFactory = PowerAuthSDK.sharedInstance().encryptorFactory
+```
+
+### Non-Personalized E2EE
+
+To use non-personalized (application public key specific) encryption in your request / response cycle, build an appropriate encryptor and encrypt your data using following code:
+
+```swift
+do {
+    // Obtain a correct encryptor
+    let encryptor = encryptorFactory.buildRequestResponseNonPersonalizedEncryptor()
+
+    // Prepare original request data
+    let requestDictionary = ["requestKey": "requestVaue"]
+    let requestData = try JSONSerialization.data(withJSONObject: requestDictionary)
+
+    // Encrypt data using provided encryptor
+    if let encryptedRequestData = try encryptor?.encryptRequest(requestData) {
+
+        // Send encrypted request to your server endpoint
+        self.httpClient.post(encryptedRequestData, "/custom/api/encrypted") { (httpResponse, error) in
+
+            // Check if the communication with server succeed
+            if (error == nil) {
+                do {
+
+                    // Decrypt response and obtain original response data
+                    if let encryptedResponse = httpResponse as? PA2Response<PA2EncryptedObject> {
+                        if let responseData = try encryptor?.decryptResponse(encryptedResponse) {
+
+                            // Serialize response object
+                            let responseDictionary = try JSONSerialization.jsonObject(with: responseData)
+
+                            // DONE: Process the response dictionary
+                            // ...
+
+                        }
+                    }
+                } catch _ {
+                    // in case response decryption (or JSON deserialization) fails
+                }
+            } else {
+                // Report HTTP client error
+            }
+        }
+    }
+} catch {
+    // in case request decryption (or JSON serialization) fails
+}
+```
+
+Be careful here - you have to use the same instance of `PA2RequestResponseNonPersonalizedEncryptor` for both request and response. If you build one encryptor for request and another for response, encryption will not work - encryptor keeps an istance of ephemeral private key and this private key must be used for response decryption.
+
+## Secure Vault
+
+PowerAuth SDK for iOS has a basic support for an encrypted secure vault. At this moment, the only supported method allows application to establish an encryption / decryption key with given index. Index represents a "key number" - your identifier for given key. Different business logic purposes should have encryption keys with different index value.
+
+On a server side, all secure vault related work is concentrated in a `/pa/vault/unlock` endpoint of PowerAuth 2.0 Standard RESTful API. In order to receive data from this response, call must be authenticated with at least 2FA (either password, or biometry).
+
+### Obtaining Encryption Key
+
+In order to obtain an encryption key with given index, use following code:
+
+```swift
+// 2FA signature, uses device related key and user PIN code
+let auth = PowerAuthAuthentication()
+auth.usePossession = true
+auth.usePassword   = "1234"
+auth.useBiometry   = false
+
+// Select custom key index
+let index = UInt64(1000)
+
+// Fetch encryption key with given index
+PowerAuthSDK.sharedInstance().fetchEncryptionKey(auth, index: index) { (encryptionKey, error) in
+    if (error == nil) {
+        // ... use encryption key to encrypt or decrypt data
+    } else {
+        // Report error
+    }
+}
+```
+
+## Common SDK Tasks
+
+### Error Handling
+
+Most of the SDK methods return error object of an `NSError` class in case something goes wrong. Of course, it is your responsibility to handle errors these objects represent. There are two ways how you can obtain an error object from PowerAuth SDK for iOS.
+
+In most cases, you receive an error object via a callback, like in this example:
+
+```swift
+PowerAuthSDK.sharedInstance().fetchActivationStatus { (status, customObject, error) in
+    // Handle 'error' here
+}
+```
+
+In other cases, you receive error via an exception, like in this example:
+
+```swift
+do {
+    try PowerAuthSDK.sharedInstance().commitActivation(withPassword: "1234")
+} catch let error as NSError {
+    // Handle 'error' here
+}
+```
+
+_Note: The original Objective-C code uses method with `BOOL` return type that passes `NSError**` (pointer to error object) as a method parameter. This syntax is automatically converted to exceptions when using code in Swift._
+
+Errors that are caused by PowerAuth SDK for iOS use `PA2ErrorDomain` and one of the codes listed in `PA2ErrorConstants.h` file. Use these values to determine the type of an error. In principle, all errors should be in principle handled in a very similar manner. Use this code snippet for an inspiration:
+
+```swift
+if (error == nil) {
+	// No error happened
+} else {
+	// Handle the error
+	if let error = error as? NSError {
+
+		// Is this a PowerAuth SDK for iOS error?
+		if (error.domain == PA2ErrorDomain) {
+
+			// If yes, handle the error based on the error code
+			switch (error.code) {
+
+			case PA2ErrorCodeNetworkError:
+				print("Error code for error with network connectivity or download")
+
+			case PA2ErrorCodeSignatureError:
+				print("Error code for error in signature calculation")
+
+			case PA2ErrorCodeInvalidActivationState:
+				print("Error code for error that occurs when activation state is ivalid")
+
+			case PA2ErrorCodeInvalidActivationData:
+				print("Error code for error that occurs when activation data is ivalid")
+
+			case PA2ErrorCodeMissingActivation:
+				print("Error code for error that occurs when activation is required but missing")
+
+			case PA2ErrorCodeAuthenticationFailed:
+				print("Error code for error that occurs when authentication using PowerAuth signature fails")
+
+			case PA2ErrorCodeActivationPending:
+				print("Error code for error that occurs when pending activation is present and work with completed activation is required")
+
+			case PA2ErrorCodeKeychain:
+				print("Error code for keychanin related errors")
+
+			case PA2ErrorCodeTouchIDNotAvailable:
+				print("Error code for TouchID not available error")
+
+			case PA2ErrorCodeTouchIDCancel:
+				print("Error code for TouchID action cancel error")
+
+			case PA2ErrorCodeOperationCancelled:
+				print("Error code for cancelled operations")
+
+			case PA2ErrorCodeEncryption:
+				print("Error code for errors related to end-to-end encryption")
+
+			default:
+				print("Unknown error")
+			}
+		}
+	}
+}
+```
+
+### Working with Invalid SSL Certificates
+
+Sometimes, you may need to develop or test you application against a service that runs over HTTPS protocol with invalid (self-signed) SSL certificate. By default, HTTP client used in PowerAuth SDK communication validates certificate. To disable the certificate validation, add following code just before your SDK instance configuration:
+
+```swift
+// Set `PA2ClientSslNoValidationStrategy as the defauld client SSL certificate validation strategy`
+PA2ClientConfiguration.sharedInstance().sslValidationStrategy = PA2ClientSslNoValidationStrategy()
+```
+
+## Additional Features
+
+PowerAuth SDK for iOS contains multiple additional security features that are useful for mobile apps.
+
+### Root Detection
+
+You can easily detect if the device is jailbroken using following code:
+
+```swift
+// Check if the device is jailbroken using best effort attempt
+let isJailbroken = PA2System.isJailbroken()
+```
+
+In case you would like to rely on a slightly more secure inline C code, use this way to perform the check:
+
+```swift
+// Check if the device is jailbroken using best effort attempt
+let isJailborken = pa_isJailbroken()
+```
+
+### Password Strength Indicator
+
+Whenever user selects a password, you may estimate the password strength using following code:
+
+```swift
+// Determine the password strength: INVALID, WEAK, NORMAL, STRONG
+let strength: PasswordStrength = PA2PasswordUtil.evaluateStrength("1234", passwordType: .PIN)
+```
+
+Passwords that are `INVALID` should block the progress. You should translate `WEAK` passwords to UI warnings (not blocking progress), `NORMAL` passwords to OK state, and `STRONG` passwords to rewarding UI message (so that we appreciate user selected strong password, without pushing the user to selecting strong password too hard).
+
+Of course, you may apply any additional measures for the password validity and strength on top of the logics we provide.
+
+## Contacts
+
+Do you need help with PowerAuth SDK for iOS? Do not hesitate to contact Petr Dvorak at petr@lime-company.eu.
