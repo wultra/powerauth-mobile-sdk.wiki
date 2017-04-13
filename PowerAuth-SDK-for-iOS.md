@@ -1,6 +1,11 @@
 ## Table of Contents
 
-- [SDK Installation](#installation)
+- [Installation](#installation)
+   - [CocoaPods Installation](#cocoapods)
+   - [Manual Installation](#manual)
+- [Post-Installation steps](#post-installation-steps)
+   - [Disabling bitcode](#disabling-bitcode)
+   - [Force Bridging Header in Swift Projects](#force-bridging-header-in-swift-projects)
 - [SDK Configuration](#configuration)
 - [Device Activation](#activation)
 - [Requesting Device Activation Status](#requesting-activation-status)
@@ -15,42 +20,57 @@
 
 ## Installation
 
-This chapter describes how to get PowerAuth SDK for iOS up and running in your app.
+This chapter describes how to get PowerAuth SDK for iOS up and running in your app. In current version, you can choose between CocoaPods and manual library integration.
 
-### Cloning the Github Repository
+### CocoaPods
 
-First, you need to clone the repository and required submodules.
-
-```sh
-git clone --recurse-submodules \
-    https://github.com/lime-company/lime-security-powerauth-mobile.git
+[CocoaPods](http://cocoapods.org) is a dependency manager for Cocoa projects. You can install it with the following command:
+```bash
+$ gem install cocoapods
 ```
 
-### Adding the SDK in Your Project
+To integrate PowerAuth library into your Xcode project using CocoaPods, specify it in your `Podfile`:
+```ruby
+platform :ios, '8.0'
+target '<Your Target App>' do
+  pod 'PowerAuth2'
+end
+```
 
-Drag'n'drop the `${POWERAUTH_DIR}/proj-xcode/PowerAuthLib.xcodeproj` file to some appropriate group in your iOS app project. Make sure to just create a reference, do not copy the file in your project - keep PowerAuth 2.0 repository separated.
+Then, run the following command:
+```bash
+$ pod install
+```
 
-[[images/ios_manual_01_dragndrop_lib.png]]
+### Manual
 
-### Add Custom Path in Xcode
+If you prefer not to use CocoaPods as dependency manager, you can integrate PowerAuth into your project manually as a git [submodule](http://git-scm.com/docs/git-submodule). 
 
-In order to be able to reference PowerAuth SDK in your iOS project, add a "custom path" to your Xcode preferences.
+#### Git submodules
 
-1. Open `Xcode > Preferences`.
-2. Select the `Locations` tab.
-3. Select the `Custom Paths` subtab.
-4. Click the `+` icon in the bottom
-5. Create a path called `POWERAUTH_PATH`, with display name `PowerAuth SDK Path` and path pointing to the `${POWERAUTH_DIR}/proj-xcode` folder.
+1. Open up Terminal.app and go to your top-level project directory and add the library as a submodule:
+	```sh
+	$ git submodule add https://github.com/lime-company/lime-security-powerauth-mobile-sdk.git PowerAuthLib
+	$ git submodule update --init --recursive 
+	```
+	First command will clone PowerAuth SDK into `PowerAuthLib` folder and second, will update all nested submodules.
+	
+2. Open the new `PowerAuthLib` folder, and go to `proj-xcode` sub-folder
+3. Drag the `PowerAuthLib.xcodeproj` project file into **Project Navigator** of your application's Xcode project. It should appear nested underneath your application's blue project icon.
+4. Select your application project in the Project Navigator to navigate to the target configuration window and select the application target under the **TARGETS** heading in the sidebar.
+5. Select **Build settings** tab and look for **Header Search Paths**, double click on that property and the editing panel will appear on the screen. Click on the small plus sign and type following path to the text field:
+	````
+	$(PROJECT_DIR)/PowerAuthLib/proj-xcode/Classes 
+	````
+	Now select **Recursive** from the available options and leave paths editing panel. You can see that the project-relative path is expanded to the full path
+6. Next, select **Build Phases** tab (which is next to the **Build settings**) and expand **Target Dependencies** section. Click on the "Plus Sign" and choose "PowerAuth2" from the "PowerAuthLib" project.
+7. Now, in the **Build Phases** tab, expand **Link With Libraries** section and add following libraries (you can start typing the library name in the search box):
+	- `libPowerAuth2.a`
+	- `libc++.tbd`
 
-The result should look close to this:
+## Post-installation steps
 
-[[images/ios_manual_02_custom_path.png]]
-
-### Setting Header Search Paths
-
-Select the project node in the Projects window and then, select your app project in `Build Settings`. In the project options, search for `Header Search Paths`. Add `$(POWERAUTH_PATH)` value to `Header Search Paths` and make sure to select `recursive`.
-
-[[images/ios_manual_03_header_search.png]]
+Following steps are recommended for all types of installations. 
 
 ### Disabling Bitcode
 
@@ -59,22 +79,6 @@ When the `Enable Bitcode` option is set to `YES`, your application is build to L
 To disable Bitcode, go to your project `Build Settings`, search for `Enable Bitcode` option and set value to `NO`.
 
 [[images/ios_manual_04_bitcode.png]]
-
-### Adding Build Dependencies
-
-Open your app target settings and select the `Build Phases` tab.
-
-Add following item in `Target Dependencies` section:
-
-- `PowerAuth2`
-
-Then, add following items in `Link Binary With Libraries`:
-
-- `libc++.tbd`
-- `libcc7-ios.a`
-- `libPowerAuth2.a`
-
-[[images/ios_manual_05_dependencies.png]]
 
 ### Force Bridging Header in Swift Projects
 
