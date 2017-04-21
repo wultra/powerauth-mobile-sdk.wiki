@@ -18,8 +18,12 @@
 To get PowerAuth SDK for Android up and running in your app, add following dependency in your `gradle.build` file:
 
 ```ruby
-compile('io.getlime.security.powerauth:lime-security-powerauth-mobile:0.14.0@aar') {
-    transitive = true
+repositories {
+    jcenter() // if not defined elsewhere...
+}
+
+dependencies {
+    compile 'io.getlime.security.powerauth:powerauth-android-sdk:0.15.1'
 }
 ```
 
