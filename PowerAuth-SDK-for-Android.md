@@ -17,7 +17,7 @@
 
 To get PowerAuth SDK for Android up and running in your app, add following dependency in your `gradle.build` file:
 
-```ruby
+```gradle
 repositories {
     jcenter() // if not defined elsewhere...
 }
@@ -39,7 +39,7 @@ $ sh build-publish-local.sh
 
 In your Gradle script:
 
-```ruby
+```gradle
 apply plugin: "maven"
 
 repositories {
