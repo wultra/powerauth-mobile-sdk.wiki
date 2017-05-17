@@ -77,14 +77,15 @@ String PA_MASTER_SERVER_PUBLIC_KEY = "MTIzNDU2Nz...jc4OTAxMg==";
 String API_SERVER = "https://localhost:8080/demo-server";
 
 final PowerAuthConfiguration configuration = new PowerAuthConfiguration.Builder(
-    INSTANCE_ID,
-    API_SERVER,
-    PA_APPLICATION_KEY,
-    PA_APPLICATION_SECRET,
-    PA_MASTER_SERVER_PUBLIC_KEY
-).build();
+        INSTANCE_ID,
+        API_SERVER,
+        PA_APPLICATION_KEY,
+        PA_APPLICATION_SECRET,
+        PA_MASTER_SERVER_PUBLIC_KEY)
+        .build();
 
-PowerAuthSDK powerAuthSDK = new PowerAuthSDK.Builder(configuration).build(context);
+PowerAuthSDK powerAuthSDK = new PowerAuthSDK.Builder(configuration)
+        .build(getApplicationContext());
 ```
 
 ## Activation
