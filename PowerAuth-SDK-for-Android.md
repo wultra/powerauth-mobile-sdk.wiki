@@ -84,8 +84,7 @@ final PowerAuthConfiguration configuration = new PowerAuthConfiguration.Builder(
     PA_MASTER_SERVER_PUBLIC_KEY
 ).build();
 
-PowerAuthSDK powerAuthSDK = new PowerAuthSDK();
-powerAuthSDK.initializeWithConfiguration(context, configuration);
+PowerAuthSDK powerAuthSDK = new PowerAuthSDK.Builder(configuration).build(context);
 ```
 
 ## Activation
