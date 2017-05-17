@@ -23,7 +23,7 @@ repositories {
 }
 
 dependencies {
-    compile 'io.getlime.security.powerauth:powerauth-android-sdk:0.15.1'
+    compile 'io.getlime.security.powerauth:powerauth-android-sdk:0.16.0'
 }
 ```
 
