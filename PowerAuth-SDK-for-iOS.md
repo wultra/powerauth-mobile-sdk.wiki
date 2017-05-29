@@ -466,18 +466,7 @@ You can clear activation data anytime from Keychain. The benefit of this method 
 To remove only data related to PowerAuth SDK for iOS, use `PA2Keychain` class:
 
 ```swift
-// Obtain the shared PA2Keychain configuration
-let keychainConfiguration = PA2KeychainConfiguration.sharedInstance()
-
-// Obtain Keychain instances used internally by PowerAuth 2.0 SDK
-let keychainStatus   = PA2Keychain(identifier: keychainConfiguration.keychainInstanceName_Status)
-let keychainShared   = PA2Keychain(identifier: keychainConfiguration.keychainInstanceName_Possession)
-let keychainBiometry = PA2Keychain(identifier: keychainConfiguration.keychainInstanceName_Biometry)
-
-// Delete all data from the Keychain instances
-keychainStatus.deleteAllData()
-keychainShared.deleteAllData()
-keychainBiometry.deleteAllData()
+PowerAuthSDK.sharedInstance().removeActivationLocal()
 ```
 
 ### Removal via Authenticated Session
@@ -492,18 +481,7 @@ The code for this activation removal method is as follows:
 // associated activation ID
 self.httpClient.post(null, "/custom/activation/remove") { (error) in
     if (error == nil) {
-        // Obtain the shared PA2Keychain configuration
-        let keychainConfiguration = PA2KeychainConfiguration.sharedInstance()
-
-        // Obtain Keychain instances used internally by PowerAuth 2.0 SDK
-        let keychainStatus   = PA2Keychain(identifier: keychainConfiguration.keychainInstanceName_Status)
-        let keychainShared   = PA2Keychain(identifier: keychainConfiguration.keychainInstanceName_Possession)
-        let keychainBiometry = PA2Keychain(identifier: keychainConfiguration.keychainInstanceName_Biometry)
-
-        // Delete all data from the Keychain instances
-        keychainStatus.deleteAllData()
-        keychainShared.deleteAllData()
-        keychainBiometry.deleteAllData()
+        PowerAuthSDK.sharedInstance().removeActivationLocal()
     } else {
         // Report error
     }

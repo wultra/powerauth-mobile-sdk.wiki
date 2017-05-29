@@ -502,12 +502,7 @@ You can clear activation data anytime from `SharedPreferences`. The benefit of t
 To remove only data related to PowerAuth SDK for Android, use following code:
 
 ```java
-public void removeActivationLocal(String instanceId) {
-    context.getSharedPreferences("io.getlime.PowerAuthKeychain.StatusKeychain", Context.MODE_PRIVATE)
-        .edit()
-        .remove(instanceId) // Your instance ID, as set in configuration
-        .apply();
-}
+powerAuthSDK.removeActivationLocal(context);
 ```
 
 ### Removal via Authenticated Session
@@ -523,7 +518,7 @@ The code for this activation removal method is as follows:
 this.httpClient.post(null, "/custom/activation/remove", new ICustomListener() {
     @Override
     public void onSucceed() {
-        removeActivationLocal(instanceId);
+        powerAuthSDK.removeActivationLocal(context);
     }
 
     @Override
