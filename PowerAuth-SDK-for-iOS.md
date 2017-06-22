@@ -730,6 +730,27 @@ Passwords that are `INVALID` should block the progress. You should translate `WE
 
 Of course, you may apply any additional measures for the password validity and strength on top of the logics we provide.
 
+### Debug build detection
+
+It is sometimes useful to switch PowerAuth SDK to a DEBUG build configuration, to get more logs from the library:
+
+- For cocoapods, you can temporarily switch to a dedicated `pod 'PowerAuth2-Debug'`
+- For manual installation, the Xcode is doing this automatically for all nested Xcode project, so you don't need to care about the configuration switching.
+
+The DEBUG build is usually helpful during the application development, but on other side, it's highly unwanted in production builds. For this purpose, the `PA2System` class provides an interface which tells you that PowerAuth library was compiled in DEBUG configuration. It is a good practice to check this flag and crash the application if production build is liked against the DEBUG PowerAuth:
+
+```swift
+#if YOUR_APPSTORE_BUILD_FLAG
+	// Final vs Debug library trap
+	if PA2System.isInDebug() {
+		while true {
+			print("CRITICAL ERROR: You're using Debug PowerAuth library in production build.")
+			Thread.sleep(forTimeInterval: 1)
+		}
+	}
+#endif
+```
+
 ## Contacts
 
 Do you need help with PowerAuth SDK for iOS? Do not hesitate to contact Petr Dvorak at petr@lime-company.eu.
