@@ -50,7 +50,7 @@ If you prefer not to use CocoaPods as dependency manager, you can integrate Powe
 
 1. Open up Terminal.app and go to your top-level project directory and add the library as a submodule:
 	```sh
-	$ git submodule add https://github.com/lime-company/lime-security-powerauth-mobile-sdk.git PowerAuthLib
+	$ git submodule add https://github.com/lime-company/powerauth-mobile-sdk.git PowerAuthLib
 	$ git submodule update --init --recursive 
 	```
 	First command will clone PowerAuth SDK into `PowerAuthLib` folder and second, will update all nested submodules.
