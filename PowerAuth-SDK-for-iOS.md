@@ -260,10 +260,11 @@ if (PowerAuthSDK.sharedInstance().hasValidActivation()) {
 
 ## Data Signing
 
-The main feature of PowerAuth 2.0 protocol is data signing. PowerAuth 2.0 has two types of signatures:
+The main feature of PowerAuth 2.0 protocol is data signing. PowerAuth 2.0 has three types of signatures:
 
 - **Symmetric Multi-Factor Signature**: Suitable for most operations, such as login, new payment or confirming changes in settings.
 - **Asymmetric Private Key Signarture**: Suitable for documents, where strong one sided signature is desired.
+- **Symmetric Offline Multi-Factor Signature**: Suitable for very secure operations, where the signature is validated over the out-of-band channel.
 
 ### Symmetric Multi-Factor Signature
 
@@ -342,6 +343,27 @@ PowerAuthSDK.sharedInstance().signData(withDevicePrivateKey: auth, data: data) {
     }
 }
 ```
+
+### Symmetric Offline Multi-Factor Signature
+
+This type of signature is very similar to [Symmetric Multi-Factor Signature](#symmetric-multi-factor-signature) but the result is provided in form of simple, human readable string (unlike the online version, where the result is HTTP header). To calculate the signature you need a typical `PowerAuthAuthentication` object to define all factors, nonce and data to sign. The `nonce` and `data` should be also transmitted to the application over the OOB channel (for example by scanning a QR code). Then the signature calculation is straightforward:
+
+```swift
+// 2FA signature, uses device related key and user PIN code
+let auth = PowerAuthAuthentication()
+auth.usePossession = true
+auth.usePassword   = "1234"
+auth.useBiometry   = false
+
+do {
+    let signature = try PowerAuthSDK.sharedInstance().offlineSignature(with: auth, uriId: "/confirm/offline/operation", body: data, nonce: nonce)
+    print("Signature is " + signature)
+} catch _ {
+    // In case of invalid configuration, invalid activation state or other error
+}
+```
+
+Now the application has to show that calculated signature to the user and user has to re-type that code into the web application for the verification.
 
 ## Password Change
 
