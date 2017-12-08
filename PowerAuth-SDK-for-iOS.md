@@ -636,6 +636,7 @@ The tokens are simple, locally cached objects, producing timestamp-based authori
 - It has unique identifier on the server. This identifier is not exposed to the public API, but DEBUG version of SDK can reveal that identifier in the debugger (e.g. you can use `po tokenObject` to print object's description)
 - It has symbolic name (e.g. "MyToken") defined by the application programmer to identify already created tokens.
 - It can generate timestamp based authorization HTTP headers.
+- Can be used concurrently. Token's private data doesn't change in time.
 - The token is associated with the `PowerAuthSDK` instance. So, you can use the same symbolic name in multiple SDK instances and each created token will be unique.
 - Tokens are persisted in the keychain and cached in the memory.
 - Once the parent `PowerAuthSDK` instance loose its activation, then all its tokens are removed from the local database.

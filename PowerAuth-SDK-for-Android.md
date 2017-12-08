@@ -10,6 +10,7 @@
 - [Device Activation Removal](#activation-removal)
 - [End-To-End Encryption](#end-to-end-encryption)
 - [Secure Vault](#secure-vault)
+- [Token Based Authentication](#token-based-authentication)
 - [Common SDK Tasks](#common-sdk-tasks)
 - [Additional Features](#additional-features)
 
@@ -258,7 +259,7 @@ authentication.useBiometry = null;
 
 // Sign POST call with provided data made to URI with custom identifier "/payment/create"
 PowerAuthAuthorizationHttpHeader header = this.requestSignatureWithAuthentication(context, authentication, "POST", "/payment/create", requestBodyBytes);
-if (header.getPowerAuthErrorCode() == PowerAuthErrorCodes.PA2Succeed) {
+if (header.isValid()) {
     String httpHeaderKey = header.getKey();
     String httpHeaderValue = header.getValue();
 } else {
@@ -281,7 +282,7 @@ params.put("param1", "value1");
 params.put("param2", "value2");
 
 PowerAuthAuthorizationHttpHeader header = this.requestGetSignatureWithAuthentication(context, authentication, "/payment/create", params);
-if (header.getPowerAuthErrorCode() == PowerAuthErrorCodes.PA2Succeed) {
+if (header.isValid()) {
     String httpHeaderKey = header.getKey();
     String httpHeaderValue = header.getValue();
 } else {
@@ -297,7 +298,7 @@ final Request.Builder builder = new Request.Builder().url(endpoint);
 
 // Compute PA2.0 signature header
 PowerAuthAuthorizationHttpHeader header = powerAuthSDK.requestSignatureWithAuthentication(context, signatureUnlockKeys, "POST", "/session/login", jsonBody);
-if (header.getPowerAuthErrorCode() != PowerAuthErrorCodes.PA2Succeed) {
+if (!header.isValid()) {
     // request signature failed, for example due to incorrect activation status - cancel the process
     return;
  }
@@ -647,6 +648,96 @@ powerAuthSDK.fetchEncryptionKey(context, authentication, index, new IFetchEncryp
     }
 })
 ```
+
+## Token Based Authentication
+
+WARNING: Before you start using access tokens, please visit our [wiki page for powerauth-crypto](https://github.com/lime-company/powerauth-crypto/wiki) for more information about this feature.
+
+The tokens are simple, locally cached objects, producing timestamp-based authorization headers. Be aware that tokens are NOT a replacement for general PowerAuth signatures, but are helpful in situations, when the signatures are too heavy or too complicated for implementation. Each token has following properties:
+
+- It needs PowerAuth signature for its creation (e.g. you need to provide `PowerAuthAuthentication` object)
+- It has unique identifier on the server. This identifier is not exposed to the public API, but you can reveal that value in the debugger.
+- It has symbolic name (e.g. "MyToken") defined by the application programmer to identify already created tokens.
+- It can generate timestamp based authorization HTTP headers. 
+- Can be used concurrently. Token's private data doesn't change in time.
+- The token is associated with the `PowerAuthSDK` instance. So, you can use the same symbolic name in multiple SDK instances and each created token will be unique.
+- Tokens are persisted in the `PA2Keychain` service and cached in the memory.
+- Once the parent `PowerAuthSDK` instance loose its activation, then all its tokens are removed from the local database.
+
+### Getting token
+
+To get an access token, you can use following code:
+
+```java
+// 1FA signature, uses device related key
+PowerAuthAuthentication authentication = new PowerAuthAuthentication();
+authentication.usePossession = true;
+
+final PowerAuthTokenStore tokenStore = powerAuthSDK.getTokenStore();
+final AsyncTask task = tokenStore.requestAccessToken(context, "MyToken", authentication, new IGetTokenListener() {
+    @Override
+    public void onGetTokenSucceeded(@NonNull PowerAuthToken powerAuthToken) {
+        // the token has been successfully acquired
+    }
+
+    @Override
+    public void onGetTokenFailed(@NonNull Throwable throwable) {
+        // an error occured
+    }
+});
+```
+
+The request is performed synchronously or asynchronously depending on whether the token is locally cached on the device. You can test this situation by calling `tokenStore.hasLocalToken(context, "MyToken")`. If operation is asynchronous, then `requestAccessToken()` returns cancellable task. Be aware that you should not issue multiple asynchronous operations for the same token name.
+
+### Generating authorization header
+
+Once you have a `PowerAuthToken` object, use following code to generate an authorization header:
+
+```java
+PowerAuthAuthorizationHttpHeader header = token.generateHeader();
+if (header.isValid()) {
+    // Header is valid, you can construct HTTP header...
+    String httpHeaderKey = header.key;
+    String httpHeaderValue = header.value;
+} else {
+    // handle error
+}
+```
+
+### Removing token from server
+
+To remove token from the server, you can use following code:
+
+```java
+final PowerAuthTokenStore tokenStore = powerAuthSDK.getTokenStore();
+tokenStore.removeAccessToken(context, "MyToken", new IRemoveTokenListener() {
+    @Override
+    public void onRemoveTokenSucceeded() {
+        android.util.Log.d(TAG, "Token has been removed");
+    }
+
+    @Override
+    public void onRemoveTokenFailed(@NonNull Throwable t) {
+        // handle HTTP error
+    }
+});
+```
+
+### Removing token locally
+
+To remove token locally, you can simply use following code:
+
+```swift
+final PowerAuthTokenStore tokenStore = powerAuthSDK.getTokenStore();
+// Remove just one token
+tokenStore.removeLocalToken(context, "MyToken");
+// Remove all local tokens
+tokenStore.removeAllLocalTokens(context);
+```
+
+Note that removing tokens locally you'll loose control about tokens stored on the server.
+
+
 
 ## Common SDK Tasks
 
