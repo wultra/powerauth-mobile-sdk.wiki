@@ -10,6 +10,10 @@
 - [Device Activation](#activation)
 - [Requesting Device Activation Status](#requesting-activation-status)
 - [Data Signing](#data-signing)
+  - [Symmetric Multi-Factor Signature](#symmetric-multi-factor-signature)
+  - [Asymmetric Private Key Signature](#asymmetric-private-key-signature)
+  - [Symmetric Offline Multi-Factor Signature](#symmetric-offline-multi-factor-signature)
+  - [Verify server signed data](#verify-server-signed-data)
 - [Password Change](#password-change)
 - [Touch ID Setup](#touch-id-setup)
 - [Device Activation Removal](#activation-removal)
@@ -266,6 +270,7 @@ The main feature of PowerAuth 2.0 protocol is data signing. PowerAuth 2.0 has th
 - **Symmetric Multi-Factor Signature**: Suitable for most operations, such as login, new payment or confirming changes in settings.
 - **Asymmetric Private Key Signarture**: Suitable for documents, where strong one sided signature is desired.
 - **Symmetric Offline Multi-Factor Signature**: Suitable for very secure operations, where the signature is validated over the out-of-band channel.
+- **Verify server signed data**: Suitable for receiving arbitrary data from the server.
 
 ### Symmetric Multi-Factor Signature
 
@@ -365,6 +370,16 @@ do {
 ```
 
 Now the application has to show that calculated signature to the user and user has to re-type that code into the web application for the verification.
+
+### Verify server signed data
+
+This task is useful when you need to receive an arbitrary data from the server and you need to be sure that data has not been modified during the transmission. The PowerAuthSDK is providing a high level method for validating data and associated signature:  
+
+```swift
+if !PowerAuthSDK.sharedInstance().verifyServerSignedData(data, signature: signature) {
+    // data is not signed with server's private master key
+}
+```
 
 ## Password Change
 
