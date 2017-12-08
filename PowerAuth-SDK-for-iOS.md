@@ -15,6 +15,7 @@
 - [Device Activation Removal](#activation-removal)
 - [End-To-End Encryption](#end-to-end-encryption)
 - [Secure Vault](#secure-vault)
+- [Token Based Authentication](#token-based-authentication)
 - [Common SDK Tasks](#common-sdk-tasks)
 - [Additional Features](#additional-features)
 
@@ -624,6 +625,85 @@ PowerAuthSDK.sharedInstance().fetchEncryptionKey(auth, index: index) { (encrypti
     }
 }
 ```
+
+## Token Based Authentication
+
+WARNING: Before you start using access tokens, please visit our [wiki page for powerauth-crypto](https://github.com/lime-company/powerauth-crypto/wiki) for more information about this feature.
+
+The tokens are simple, locally cached objects, producing timestamp-based authorization headers. Be aware that tokens are NOT a replacement for general PowerAuth signatures, but are helpful in situations, when the signatures are too heavy or too complicated for implementation. Each token has following properties:
+
+- It needs PowerAuth signature for its creation (e.g. you need to provide `PowerAuthAuthentication` object)
+- It has unique identifier on the server. This identifier is not exposed to the public API, but DEBUG version of SDK can reveal that identifier in the debugger (e.g. you can use `po tokenObject` to print object's description)
+- It has symbolic name (e.g. "MyToken") defined by the application programmer to identify already created tokens.
+- It can generate timestamp based authorization HTTP headers.
+- The token is associated with the `PowerAuthSDK` instance. So, you can use the same symbolic name in multiple SDK instances and each created token will be unique.
+- Tokens are persisted in the keychain and cached in the memory.
+- Once the parent `PowerAuthSDK` instance loose its activation, then all its tokens are removed from the local database.
+
+### Getting token
+
+To get an access token, you can use following code:
+
+```swift
+// 1FA signature, uses device related key
+let auth = PowerAuthAuthentication()
+auth.usePossession = true
+
+let tokenStore = PowerAuthSDK.sharedInstance().tokenStore
+
+let task = tokenStore.requestAccessToken(withName: "MyToken", authentication: auth) { (token, error) in
+    if let token = token {
+        // now you can generate header
+    } else {
+        // handle error
+    }
+}
+```
+
+The request is performed synchronously or asynchronously depending on whether the token is locally cached on the device. You can test this situation by calling `tokenStore.hasLocalToken(withName: "MyToken")`. If operation is asynchronous, then `requestAccessToken()` returns cancellable task. Be aware that you should not issue multiple asynchronous operations for the same token name.
+
+### Generating authorization header
+
+Once you have a `PowerAuthToken` object, use following code to generate an authorization header:
+
+```swift
+if let header = token.generateHeader() {
+    let httpHeader = [ header.key : header.value ]
+    // now you can attach that httpHeader to your HTTP request
+} else {
+    // in case of nil, token is no longer valid
+}
+```
+
+### Removing token from server
+
+To remove token from the server, you can use following code:
+
+```swift
+let tokenStore = PowerAuthSDK.sharedInstance().tokenStore
+tokenStore.removeAccessToken(withName: "MyToken") { (removed, error) in
+    if removed {
+        // token has been removed
+    } else {
+        // handle error
+    }
+}
+```
+
+### Removing token locally
+
+To remove token locally, you can simply use following code:
+
+```swift
+let tokenStore = PowerAuthSDK.sharedInstance().tokenStore
+// Remove just one token
+tokenStore.removeLocalToken(withName: "MyToken")
+// Remove all local tokens
+tokenStore.removeAllLocalTokens()
+```
+
+Note that removing tokens locally you'll loose control about tokens stored on the server. 
+
 
 ## Common SDK Tasks
 
