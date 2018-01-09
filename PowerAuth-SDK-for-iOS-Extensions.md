@@ -248,7 +248,7 @@ This section of document contains a various workarounds and tips for Extensions 
 
 ### CocoaPods Linker workaround
 
-Unfortunately, the current version of CocoaPods (`1.3`) has a nasty issue in its dependency management and both, `PowerAuth2` and `PowerAuth2ForExtensions` libraries, are linked into the application's target. If this happens, the a following kind of linker errors are produced:
+Unfortunately, the current version of CocoaPods (`1.3`) has a nasty issue in its dependency management and both, `PowerAuth2` and `PowerAuth2ForExtensions` libraries, are linked into the application's target. If this situation happens then the following kind of linker errors are produced:
 
 ```
 duplicate symbol _OBJC_IVAR_$_PA2PrivateTokenData._secret in:
