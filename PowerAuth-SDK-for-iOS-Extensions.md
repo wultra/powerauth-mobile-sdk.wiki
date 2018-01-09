@@ -6,7 +6,7 @@
 - [SDK Configuration](#configuration)
    - [Prepare data sharing](#prepare-data-sharing)
    - [Configure PowerAuth for Extension](#configure-powerauth-for-extension)
-- [Getting Device Activation Status](#requesting-activation-status)
+- [Getting Device Activation Status](#getting-device-activation-status)
 - [Token Based Authentication](#token-based-authentication)
 - [Common SDK Tasks](#common-sdk-tasks)
 - [Troubleshooting](#troubleshooting)
@@ -87,7 +87,7 @@ iOS SDK is storing its most sensitive data into the iOS keychain, so you need to
 2. Now select **Capabilities** tab and expand **Keychain Sharing** section. 
 3. Turn "ON" **Keychain Sharing** and Xcode will predefine first **Keychain Group** to your application's bundle name. Let's call this value as `KEYCHAIN_GROUP_NAME`
 
-*Note that the predefined group is usually beneficial, because iOS is by default storing all keychain entries created in the application under this predefined group (e.g. equal to app's bundle name). So, If your application is already using PowerAuth and you're going just add a support for extension, then this is the most simple way to share a keychain sharing.*
+*Note that the predefined group is usually beneficial, because iOS is by default storing all keychain entries created in the application under this predefined group (e.g. equal to app's bundle name). So, If your application is already using PowerAuth and you're going just add a support for extension, then this is the most simple way to setup a keychain sharing.*
 
 Now you have to do a similar setup for your application's extension:
 
@@ -102,7 +102,7 @@ If you know the Team ID, then the final `KEYCHAIN_GROUP_IDENTIFIER` constant is 
 
 #### App groups
 
-The PowerAuth SDK for iOS is using one boolean flag stored in the `UserDefaults` facility, to determine whether the application has been reinstalled. Unfortunately, `UserDefaults.standard` created by the application cannot be shared to the app extension, so you have to create a new application group to share that data. 
+The PowerAuth SDK for iOS is using one boolean flag stored in the `UserDefaults` facility, to determine whether the application has been reinstalled. Unfortunately, `UserDefaults.standard` created by the application cannot be shared with the app extension, so you have to create a new application group to share that data. 
 
 1. Select your application project in the **Project Navigator** to navigate to the target configuration window and select the applications's target under the **TARGETS** heading in the sidebar.
 2. Now select **Capabilities** tab and expand **App Groups** section. 
@@ -116,7 +116,7 @@ You can optionally check a troubleshooting section if you need to [migrate the k
 
 ### Configure PowerAuth for Extension
 
-If the data sharing is right, then the configuration of PowerAuth for Extension is pretty straightforward:
+If the data sharing is right, then the configuration of PowerAuth SDK for iOS Extension is pretty straightforward:
 
 ```swift
 import PowerAuth2ForExtensions
@@ -148,7 +148,7 @@ class TodayViewController: UIViewController, NCWidgetProviding {
 }
 ``` 
 
-**IMPORTANT**: The configuration used above must match configuration used in the application.
+**IMPORTANT**: The configuration used above must match configuration used in the application otherwise your extension will never get a proper activation status.
 
 The Extensions SDK doesn't provide a shared instance for `PowerAuthExtensionSDK` class and therefore you have to manage that instance on your own. The example above shows a beginning of simple controller implementing extension for Today Widget. For all other code examples, we're going to use `this.powerAuthExt` as properly initialized instance of `PowerAuthExtensionSDK` object.
 
