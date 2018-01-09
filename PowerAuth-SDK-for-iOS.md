@@ -23,6 +23,8 @@
 - [Common SDK Tasks](#common-sdk-tasks)
 - [Additional Features](#additional-features)
 
+If you're looking for documentation related to iOS Extensions, please [[go to a separate document|PowerAuth-SDK-for-iOS-Extensions]].
+
 ## Installation
 
 This chapter describes how to get PowerAuth SDK for iOS up and running in your app. In current version, you can choose between CocoaPods and manual library integration.
@@ -200,7 +202,7 @@ PowerAuthSDK.sharedInstance().createActivation(withName: deviceName, identityAtt
 
 Note that by using weak identity attributes to create an activation, the resulting activation is confirming a "blurry identity". This may greately limit the legal weight and usability of a signature. We recommend using a strong identity verification before an activation can actually be created.
 
-### Commiting Activation Data
+### Committing Activation Data
 
 After you create an activation using one of the methods mentioned above, you need to commit the activaion - to use provided user credentials to store the activation data on the device. Use following code to do this.
 
