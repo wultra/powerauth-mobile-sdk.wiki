@@ -710,7 +710,7 @@ func acquireToken(_ completion: @escaping (PowerAuthToken?, Error?)->Void) {
 }
 
 ```
-The complex example above is trying to hide that problematic asynchronous requesting with remembering completion blocks when the underlying HTTP request is already on the fly. Be aware that the code is still very simple example and doesn't for example solve cancelation and thread safety. 
+The complex example above is trying to hide that problematic asynchronous requesting with remembering completion blocks when the underlying HTTP request is already on the fly. Be aware that the code is still very simple PoC and for example, doesn't solve cancelation and thread safety. 
 
 ### Generating authorization header
 
