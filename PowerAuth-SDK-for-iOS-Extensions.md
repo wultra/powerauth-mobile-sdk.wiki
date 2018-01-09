@@ -205,7 +205,7 @@ The token store exposes `removeAccessToken()` method, but the implementation alw
 To remove token locally, you can simply use following code:
 
 ```swift
-let tokenStore = this.powerAuthExt.sharedInstance().tokenStore
+let tokenStore = this.powerAuthExt.tokenStore
 // Remove just one token
 tokenStore.removeLocalToken(withName: "MyToken")
 // Remove all local tokens
