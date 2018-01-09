@@ -87,7 +87,7 @@ iOS SDK is storing its most sensitive data into the iOS keychain, so you need to
 2. Now select **Capabilities** tab and expand **Keychain Sharing** section. 
 3. Turn "ON" **Keychain Sharing** and Xcode will predefine first **Keychain Group** to your application's bundle name. Let's call this value as `KEYCHAIN_GROUP_NAME`
 
-*Note that the predefined group is usually beneficial, because iOS is by default storing all keychain entries created in the application under this predefined group (e.g. equal to app's bundle name). So, If your application is already using PowerAuth and you're going just add a support for extension, then this is the most simple way to setup a keychain sharing.*
+*Note that the predefined group is usually beneficial, because iOS is by default using that group for storing all keychain entries created in the application. So, If your application is already using PowerAuth and you're going to just add a support for extension, then this is the most simple way to setup a keychain sharing.*
 
 Now you have to do a similar setup for your application's extension:
 
@@ -96,7 +96,7 @@ Now you have to do a similar setup for your application's extension:
 6. Turn "ON" **Keychain Sharing** and set the same `KEYCHAIN_GROUP_NAME` as you did for the application's target.
 7. (optional) Repeat steps 4 to 6 for all other extensions which suppose to use Extensions SDK.
 
-Now you need to know your **Team ID** (the unique identifier assigned to your team by the Apple). Unfortunately, the identifier is not simply visible in Xcode, sou you'll  have to log in into the Apple's development portal and check that identifier in your membership details page. 
+Now you need to know your **Team ID** (the unique identifier assigned to your team by Apple). Unfortunately, the identifier is not simply visible in Xcode, sou you'll have to log in into the Apple's [development portal](http://developer.apple.com) and look for that identifier in your membership details page. 
  
 If you know the Team ID, then the final `KEYCHAIN_GROUP_IDENTIFIER` constant is composed as `TEAM_ID.KEYCHAIN_GROUP_NAME`. So, it should look like: `KTT00000MR.com.powerauth.demo.App`.
 
