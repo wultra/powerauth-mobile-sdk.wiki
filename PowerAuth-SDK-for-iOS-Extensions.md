@@ -87,7 +87,7 @@ iOS SDK is storing its most sensitive data into the iOS keychain, so you need to
 2. Now select **Capabilities** tab and expand **Keychain Sharing** section. 
 3. Turn "ON" **Keychain Sharing** and Xcode will predefine first **Keychain Group** to your application's bundle name. Let's call this value as `KEYCHAIN_GROUP_NAME`
 
-Note that the predefined group is usually beneficial, because iOS is by default storing all keychain entries created in application under this predefined group (e.g. equal to app's bundle name). So, If your application is already using PowerAuth and you're going just add a support for extension, then this is the most simple way to share a keychain sharing.
+*Note that the predefined group is usually beneficial, because iOS is by default storing all keychain entries created in the application under this predefined group (e.g. equal to app's bundle name). So, If your application is already using PowerAuth and you're going just add a support for extension, then this is the most simple way to share a keychain sharing.*
 
 Now you have to do a similar setup for your application's extension:
 
@@ -121,27 +121,27 @@ import PowerAuth2ForExtensions
 
 class TodayViewController: UIViewController, NCWidgetProviding {
 
-	// Lazy initialized variable
-	private var powerAuthExt: PowerAuthExtensionSDK = {
-		return TodayViewController.setupPowerAuth()
-	}()
+    // Lazy initialized variable
+    private var powerAuthExt: PowerAuthExtensionSDK = {
+        return TodayViewController.setupPowerAuth()
+    }()
 
-	private static func setupPowerAuth() -> PowerAuthExtensionSDK {
-		let config = PowerAuthConfiguration()
-		config.instanceId = "your-app-bundle-name";
-	    config.appKey = "sbG8gd...MTIzNA=="
-	    config.appSecret = "aGVsbG...MTIzNA=="
-	    config.masterServerPublicKey = "MTIzNDU2Nz...jc4OTAxMg=="
-		config.baseEndpointUrl = "https://localhost:8080/demo-server"
+    private static func setupPowerAuth() -> PowerAuthExtensionSDK {
+        let config = PowerAuthConfiguration()
+        config.instanceId = "your-app-bundle-name";
+        config.appKey = "sbG8gd...MTIzNA=="
+        config.appSecret = "aGVsbG...MTIzNA=="
+        config.masterServerPublicKey = "MTIzNDU2Nz...jc4OTAxMg=="
+        config.baseEndpointUrl = "https://localhost:8080/demo-server"
+        
+        let keychainConfig = PA2KeychainConfiguration.sharedInstance()
+        keychainConfig.keychainAttribute_AccessGroup = "KEYCHAIN_GROUP_IDENTIFIER"
+        keychainConfig.keychainAttribute_UserDefaultsSuiteName = "APP_GROUP_IDENTIFIER"
+ 
+        return PowerAuthExtensionSDK(configuration: config, keychainConfiguration: keychainConfig)!
+    }
 
-		let keychainConfig = PA2KeychainConfiguration.sharedInstance()
-		keychainConfig.keychainAttribute_AccessGroup = "KEYCHAIN_GROUP_IDENTIFIER"
-		keychainConfig.keychainAttribute_UserDefaultsSuiteName = "APP_GROUP_IDENTIFIER"
-
-		return PowerAuthExtensionSDK(configuration: config, keychainConfiguration: keychainConfig)!
-	}
-
-	... the rest of the controller's code ...
+    ... the rest of the controller's code ...
 }
 ``` 
 
@@ -154,7 +154,7 @@ Unlike the iOS SDK, the Extension SDK provides only a limited information about 
 
 ```swift
 if this.powerAuthExt.hasValidActivation() {
-	// main application has a valid activation locally stored
+    // main application has a valid activation locally stored
 }
 ```
 
@@ -172,7 +172,7 @@ To get an access token, you can use following code:
 
 ```swift
 if let token = this.powerAuthExt.tokenStore.localToken(withName: "MyToken") {
-	// you have a token which can generate authorization headers
+    // you have a token which can generate authorization headers
 }
 ```
 
@@ -228,11 +228,11 @@ The DEBUG build is usually helpful during the application development, but on ot
 
 ```swift
 #if YOUR_APPSTORE_BUILD_FLAG
-	// Final vs Debug library trap
-	if PA2ExtensionLibrary.isInDebug() {
-		print("CRITICAL ERROR: You're using Debug PowerAuth library in production build.")
-		exit(-8003)
-	}
+    // Final vs Debug library trap
+    if PA2ExtensionLibrary.isInDebug() {
+        print("CRITICAL ERROR: You're using Debug PowerAuth library in production build.")
+        exit(-8003)
+    }
 #endif
 ```
 
