@@ -56,24 +56,24 @@ If you prefer not to use CocoaPods as dependency manager, you can integrate Powe
 #### Git submodules
 
 1. Open up Terminal.app and go to your top-level project directory and add the library as a submodule:
-	```sh
-	$ git submodule add https://github.com/lime-company/powerauth-mobile-sdk.git PowerAuthLib
-	$ git submodule update --init --recursive 
-	```
-	First command will clone PowerAuth SDK into `PowerAuthLib` folder and second, will update all nested submodules.
-	
+    ```sh
+    $ git submodule add https://github.com/lime-company/powerauth-mobile-sdk.git PowerAuthLib
+    $ git submodule update --init --recursive 
+    ```
+    First command will clone PowerAuth SDK into `PowerAuthLib` folder and second, will update all nested submodules.
+    
 2. Open the new `PowerAuthLib` folder, and go to `proj-xcode` sub-folder
 3. Drag the `PowerAuthLib.xcodeproj` project file into **Project Navigator** of your application's Xcode project. It should appear nested underneath your application's blue project icon.
 4. Select your application project in the Project Navigator to navigate to the target configuration window and select the application target under the **TARGETS** heading in the sidebar.
 5. Select **Build settings** tab and look for **Header Search Paths**, double click on that property and the editing panel will appear on the screen. Click on the small plus sign and type following path to the text field:
-	````
-	$(PROJECT_DIR)/PowerAuthLib/proj-xcode/Classes 
-	````
-	Now select **Recursive** from the available options and leave paths editing panel. You can see that the project-relative path is expanded to the full path
+    ````
+    $(PROJECT_DIR)/PowerAuthLib/proj-xcode/Classes 
+    ````
+    Now select **Recursive** from the available options and leave paths editing panel. You can see that the project-relative path is expanded to the full path
 6. Next, select **Build Phases** tab (which is next to the **Build settings**) and expand **Target Dependencies** section. Click on the "Plus Sign" and choose "PowerAuth2" from the "PowerAuthLib" project.
 7. Now, in the **Build Phases** tab, expand **Link With Libraries** section and add following libraries (you can start typing the library name in the search box):
-	- `libPowerAuth2.a`
-	- `libc++.tbd`
+    - `libPowerAuth2.a`
+    - `libc++.tbd`
 
 ## Post-installation steps
 
@@ -785,58 +785,58 @@ Errors that are caused by PowerAuth SDK for iOS use `PA2ErrorDomain` and one of 
 
 ```swift
 if (error == nil) {
-	// No error happened
+    // No error happened
 } else {
-	// Handle the error
-	if let error = error as? NSError {
+    // Handle the error
+    if let error = error as? NSError {
 
-		// Is this a PowerAuth SDK for iOS error?
-		if (error.domain == PA2ErrorDomain) {
+        // Is this a PowerAuth SDK for iOS error?
+        if (error.domain == PA2ErrorDomain) {
 
-			// If yes, handle the error based on the error code
-			switch (error.code) {
+            // If yes, handle the error based on the error code
+            switch (error.code) {
 
-			case PA2ErrorCodeNetworkError:
-				print("Error code for error with network connectivity or download")
+            case PA2ErrorCodeNetworkError:
+                print("Error code for error with network connectivity or download")
 
-			case PA2ErrorCodeSignatureError:
-				print("Error code for error in signature calculation")
+            case PA2ErrorCodeSignatureError:
+                print("Error code for error in signature calculation")
 
-			case PA2ErrorCodeInvalidActivationState:
-				print("Error code for error that occurs when activation state is ivalid")
+            case PA2ErrorCodeInvalidActivationState:
+                print("Error code for error that occurs when activation state is ivalid")
 
-			case PA2ErrorCodeInvalidActivationData:
-				print("Error code for error that occurs when activation data is ivalid")
+            case PA2ErrorCodeInvalidActivationData:
+                print("Error code for error that occurs when activation data is ivalid")
 
-			case PA2ErrorCodeMissingActivation:
-				print("Error code for error that occurs when activation is required but missing")
+            case PA2ErrorCodeMissingActivation:
+                print("Error code for error that occurs when activation is required but missing")
 
-			case PA2ErrorCodeAuthenticationFailed:
-				print("Error code for error that occurs when authentication using PowerAuth signature fails")
+            case PA2ErrorCodeAuthenticationFailed:
+                print("Error code for error that occurs when authentication using PowerAuth signature fails")
 
-			case PA2ErrorCodeActivationPending:
-				print("Error code for error that occurs when pending activation is present and work with completed activation is required")
+            case PA2ErrorCodeActivationPending:
+                print("Error code for error that occurs when pending activation is present and work with completed activation is required")
 
-			case PA2ErrorCodeKeychain:
-				print("Error code for keychanin related errors")
+            case PA2ErrorCodeKeychain:
+                print("Error code for keychanin related errors")
 
-			case PA2ErrorCodeTouchIDNotAvailable:
-				print("Error code for TouchID not available error")
+            case PA2ErrorCodeTouchIDNotAvailable:
+                print("Error code for TouchID not available error")
 
-			case PA2ErrorCodeTouchIDCancel:
-				print("Error code for TouchID action cancel error")
+            case PA2ErrorCodeTouchIDCancel:
+                print("Error code for TouchID action cancel error")
 
-			case PA2ErrorCodeOperationCancelled:
-				print("Error code for cancelled operations")
+            case PA2ErrorCodeOperationCancelled:
+                print("Error code for cancelled operations")
 
-			case PA2ErrorCodeEncryption:
-				print("Error code for errors related to end-to-end encryption")
+            case PA2ErrorCodeEncryption:
+                print("Error code for errors related to end-to-end encryption")
 
-			default:
-				print("Unknown error")
-			}
-		}
-	}
+            default:
+                print("Unknown error")
+            }
+        }
+    }
 }
 ```
 
@@ -893,13 +893,13 @@ The DEBUG build is usually helpful during the application development, but on ot
 
 ```swift
 #if YOUR_APPSTORE_BUILD_FLAG
-	// Final vs Debug library trap
-	if PA2System.isInDebug() {
-		while true {
-			print("CRITICAL ERROR: You're using Debug PowerAuth library in production build.")
-			Thread.sleep(forTimeInterval: 1)
-		}
-	}
+    // Final vs Debug library trap
+    if PA2System.isInDebug() {
+        while true {
+            print("CRITICAL ERROR: You're using Debug PowerAuth library in production build.")
+            Thread.sleep(forTimeInterval: 1)
+        }
+    }
 #endif
 ```
 
