@@ -166,9 +166,7 @@ if this.powerAuthExt.hasValidActivation() {
 
 ## Token Based Authentication
 
-WARNING: Before you start using access tokens, please visit our [wiki page for powerauth-crypto](https://github.com/lime-company/powerauth-crypto/wiki) for more information about this feature. You can also check documentation about tokens available in [[PowerAuth SDK for iOS|PowerAuth-SDK-for-iOS#token-based-authentication]]
-
-Unlike the iOS SDK API, you cannot retrieve a token from the server from app extension. To use tokens in extension, you have to request it in the main application first. 
+WARNING: Before you start using access tokens, please visit our [wiki page for powerauth-crypto](https://github.com/lime-company/powerauth-crypto/wiki) for more information about this feature. You can also check documentation about tokens available in [[PowerAuth SDK for iOS|PowerAuth-SDK-for-iOS#token-based-authentication]] 
 
 
 ### Getting token
@@ -181,7 +179,7 @@ if let token = this.powerAuthExt.tokenStore.localToken(withName: "MyToken") {
 }
 ```
 
-Note that token store also provides `requestAccessToken()` method, but that always returns `PA2ErrorCodeInvalidToken` error.
+Note that token store also provides `requestAccessToken()` method, but that always returns `PA2ErrorCodeInvalidToken` error. Unlike the iOS SDK API, you cannot get a token from the server from app extension. Only main application can do that and once the token is available, then it's also available for the app extension. Check PowerAuth SDK for iOS [[documentation for more details|PowerAuth-SDK-for-iOS#getting-token]].
 
 ### Generating authorization header
 
