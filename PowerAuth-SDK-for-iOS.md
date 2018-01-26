@@ -862,9 +862,9 @@ On the application's startup:
 
 #### Implementation details
 
-Due to our internal implementation details, each `PowerAuthSDK` instance is registered to `PA2WCSessionManager` for message subscription. The registration is done in object's designated init method and the de-registration is automatic, after the SDK object is destroyed. This technique works great, but depends on existence of right object at a right time.
+Due to our internal implementation details, each `PowerAuthSDK` instance is registered to `PA2WCSessionManager` for incoming message processing. The registration is done in object's designated init method and the de-registration is automatic, after the SDK object is destroyed. This technique works great, but depends on existence of right object at a right time.
 
-So, once you activate `WCSession`, your `WCSessionDelegate` is going to get messages on the background thread, received from the counterpart watch device. The reason why we're highlighting importance of right activation sequence is fact, that your watchOS application can wake up its iOS counterpart and therefore this messages will be available right at the application's startup. If you don't follow our rules and you'll not prepare your `PowerAuthSDK` instances before the `WCSession` is activated, then a couple of messages may be lost or replied with error.
+So, once you activate `WCSession`, your `WCSessionDelegate` is going to get messages (on the background thread), received from the counterpart watch device. The reason why we're highlighting importance of right activation sequence is fact, that your watchOS application can wake up its iOS counterpart, so it's highly possible, that some messages will be available right at the application's startup. If you don't follow our rules and you'll not prepare your `PowerAuthSDK` instances before the `WCSession` is activated, then a couple of messages may be lost. 
 
 Fortunately, the situation on watchOS side is much easier, because all incoming messages are processed in one special service class, which is always available.
 
