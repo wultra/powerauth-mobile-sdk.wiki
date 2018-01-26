@@ -161,7 +161,7 @@ class InterfaceController: WKInterfaceController {
         return InterfaceController.setupPowerAuth()
     }()
 
-    private static func setupPowerAuth() -> PowerAuthExtensionSDK {
+    private static func setupPowerAuth() -> PowerAuthWatchSDK {
         let config = PowerAuthConfiguration()
         config.instanceId = "your-ios-app-bundle-name";
         config.appKey = "sbG8gd...MTIzNA=="
@@ -184,7 +184,7 @@ The Watch SDK doesn't provide a shared instance for `PowerAuthWatchSDK` class an
 
 ## Getting Device Activation Status
 
-Unlike the iOS SDK, the Extension SDK provides only a limited information about activation status. You can actually check only whether there's locally stored activation on iPhone, or not: 
+Unlike the iOS SDK, the Watch SDK provides only a limited information about activation status. You can actually check only whether there's locally stored activation on iPhone, or not: 
 
 ```swift
 if this.powerAuthWatch.hasValidActivation() {
