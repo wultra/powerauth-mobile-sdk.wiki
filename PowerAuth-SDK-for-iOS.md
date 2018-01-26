@@ -767,7 +767,7 @@ Note that removing tokens locally you'll loose control about tokens stored on th
 
 ## Apple Watch Support
 
-This part of the documentation explains how to add support for Apple Watch into your PowerAuth powered IOS application. 
+This part of the documentation describes how to add support for Apple Watch into your PowerAuth powered IOS application. 
 
 ### Prepare Watch Connectivity
 
