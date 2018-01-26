@@ -17,7 +17,7 @@
 
 Related documents:
 
-- [[PowerAuth SDK for iOS|PowerAuth-SDK-for-iOS]]
+- [[PowerAuth SDK for iOS|PowerAuth-SDK-for-iOS]] / or go directly to [[Apple Watch section|PowerAuth-SDK-for-iOS#apple-watch-support]]
 - [[PowerAuth SDK for iOS App Extensions|PowerAuth-SDK-for-iOS-Extensions]]
 
 
