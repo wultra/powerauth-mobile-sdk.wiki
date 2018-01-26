@@ -842,7 +842,7 @@ class SessionManager: NSObject, WCSessionDelegate {
 }
 ```
 
-*Note that he code above is very similar to its [[watchOS counterpart|PowerAuth-SDK-for-watchOS#prepare-watch-connectivity]]*
+*Note that the code above is very similar to its [[watchOS counterpart|PowerAuth-SDK-for-watchOS#prepare-watch-connectivity]]*
 
 The example is implementing only a minimum set of methods from `WCSessionDelegate` protocol to make message passing work. The important is, that at some point, your both (iOS & watchOS) applications has to call `SessionManager.shared.activateSession()` to make transfers possible. Once you activate your session on the device, you can use all APIs related to the communication.
 
