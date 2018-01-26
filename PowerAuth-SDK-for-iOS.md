@@ -1027,6 +1027,12 @@ if (error == nil) {
             case PA2ErrorCodeEncryption:
                 print("Error code for errors related to end-to-end encryption")
 
+            case PA2ErrorCodeInvalidToken:
+                print("Error code for errors related to token based auth.")
+
+            case PA2ErrorCodeWatchConnectivity:
+                print("Error code for errors related to synchronization between ios and watchos.")
+
             default:
                 print("Unknown error")
             }
