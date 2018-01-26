@@ -4,7 +4,7 @@
    - [CocoaPods Installation](#cocoapods)
    - [Manual Installation](#manual)
 - [SDK Configuration](#configuration)
-   - [Prepare watch connectivity](#prepare-watch-connectivity)
+   - [Prepare Watch Connectivity](#prepare-watch-connectivity)
    - [Configure PowerAuth for WatchKit](#configure-powerauth-for-watchkit)
 - [Getting Device Activation Status](#getting-device-activation-status)
 - [Token Based Authentication](#token-based-authentication)
@@ -46,7 +46,7 @@ end
 
 target 'YourWatchAppTarget' do
   platform :watchos, '2.0'
-  pod 'PowerAuth2ForWath'
+  pod 'PowerAuth2ForWatch'
 end
 ```
 
@@ -64,12 +64,12 @@ If you prefer not to use CocoaPods as dependency manager, you can integrate Watc
 The integration process is quite similar to integration of our library for IOS:
 
 1. Open up Terminal.app and go to your top-level project directory and add the library as a submodule:
-	```sh
-	$ git submodule add https://github.com/lime-company/powerauth-mobile-sdk.git PowerAuthLib
-	$ git submodule update --init --recursive 
-	```
-	First command will clone PowerAuth SDK into `PowerAuthLib` folder and second, will update all nested submodules. We're expecting that you already did this when you integrated PowerAuth into your application.
-	
+    ```sh
+    $ git submodule add https://github.com/lime-company/powerauth-mobile-sdk.git PowerAuthLib
+    $ git submodule update --init --recursive 
+    ```
+    First command will clone PowerAuth SDK into `PowerAuthLib` folder and second, will update all nested submodules. We're expecting that you already did this when you integrated PowerAuth into your application.
+    
 2. Open the new `PowerAuthLib` folder, and go to `proj-xcode` sub-folder
 3. Drag the `PowerAuthExtensionSdk.xcodeproj` project file into **Project Navigator** of your application's Xcode project. It should appear nested underneath your application's blue project icon.
 4. Select your application project in the Project Navigator to navigate to the target configuration window and select the watch app's target under the **TARGETS** heading in the sidebar.
@@ -80,13 +80,13 @@ The integration process is quite similar to integration of our library for IOS:
 
 ## Configuration
 
-The Watch SDK shares several source codes and configuration principles with a main iOS SDK. So, you can prepare the same set of constants as you're already using in your IOS application. The SDK provides just a limited functionality for watch app (for example, you cannot create an activation or calculate a full PowerAuth signature from a watch application) and to do that it requires that your application's code will participate on data synchronisation.
+The Watch SDK shares several source codes and configuration principles with a main iOS SDK. So, you can prepare the same set of constants as you're already using in your IOS application. The SDK provides just a limited functionality for watch app (for example, you cannot create an activation or calculate a full PowerAuth signature from a watch application) and to do that it requires that your application's code will participate on data synchronization.
 
 ### Prepare Watch Connectivity
  
-The PowerAuth SDK for watchOS is using [WatchConnectivity framework](https://developer.apple.com/documentation/watchconnectivity) to achieve data synchronisation between iPhone and Apple Watch device. If you're not familiar with this framework, then please take a look at least at [WCSession](https://developer.apple.com/documentation/watchconnectivity/wcsession) and [WCSessionDelegate](https://developer.apple.com/documentation/watchconnectivity/wcsessiondelegate) interfaces, before you start.
+The PowerAuth SDK for watchOS is using [WatchConnectivity framework](https://developer.apple.com/documentation/watchconnectivity) to achieve data synchronization between iPhone and Apple Watch devices. If you're not familiar with this framework, then please take a look at least at [WCSession](https://developer.apple.com/documentation/watchconnectivity/wcsession) and [WCSessionDelegate](https://developer.apple.com/documentation/watchconnectivity/wcsessiondelegate) interfaces, before you start.
 
-The Watch SDK doesn't manage state of `WCSession` and doesn't set delegate to the session's singleton instance. It's up to you to properly configure and activate the session, but the application has to cooperate with our SDK to process the messages received from counterpart device. To do this, both PowerAuth SDKs (for IOS & watchOS) providing `PA2WCSessionManager` class which can process all incoming messages. Here's an example, how you can implement your simple `SessionManager` for watchOS:
+The Watch SDK doesn't manage state of `WCSession` and doesn't set delegate to the session's singleton instance. It's up to you to properly configure and activate the session, but the application has to cooperate with our SDK to process the messages received from counterpart device. To do this, PowerAuth SDKs on both sides are providing `PA2WCSessionManager` class which can process all incoming messages. Here's an example, how you can implement your simple `SessionManager` for watchOS:
 
 ```swift
 import Foundation
@@ -142,9 +142,9 @@ class SessionManager: NSObject, WCSessionDelegate {
 }
 ```
 
-*Note that he code above is very similar to its [[iOS counterpart|PowerAuth-SDK-for-iOS#prepare-watch-connectivity]])*
+*Note that he code above is very similar to its [[iOS counterpart|PowerAuth-SDK-for-iOS#prepare-watch-connectivity]]*
 
-The example above is implementing only a minimum set of methods from `WCSessionDelegate` protocol to make message passing work. You also have to implement a very similar class for your IOS application. The important is, that at some point, your both (iOS & watchOS) applications has to call `SessionManager.shared.activateSession()` to make transfers possible. Once you activate your session on the device, you can use all APIs related to the communication. 
+The example above is implementing only a minimum set of methods from `WCSessionDelegate` protocol to make message passing work. You also have to implement a very similar class for your IOS application. The important is, that at some point, your both iOS and watchOS applications has to call `SessionManager.shared.activateSession()` to make transfers possible. Once you activate your session on the device, you can use all APIs related to the communication. 
 
 
 ### Configure PowerAuth for WatchKit
@@ -194,24 +194,24 @@ if this.powerAuthWatch.hasValidActivation() {
 
 The `hasValidActivation()` method is synchronous and reflects only actual state stored locally on Apple Watch. To get update from iPhone, you can use following code:
 
-```
-// 
+```swift
+// Lazy version
 if !self.powerAuthWatch.updateActivationStatus() {
-	// message has not been issued, WCSession is probably not available / active
+    // message has not been issued, WCSession is probably not available / active
 } else {
-	// message has been issued and it's guaranteed that it will be delivered to iPhone
-	// The iPhone has to issue response in similar lazy way.
+    // message has been issued and it's guaranteed that it will be delivered to iPhone
+    // The iPhone has to issue response in similar lazy way.
 }
 
 // Or asynchronous version...
 
 self.powerAuthWatch.updateActivationStatus { (activationId, error) in
-	let hasActivation = activationId != nil
-	if error == nil {
-		print("PowerAuth activation is: \(hasActivation ? "VALID" : "EMPTY") on iPhone")
-	} else {
-		// handle error...
-	}
+    let hasActivation = activationId != nil
+    if error == nil {
+        print("PowerAuth activation is: \(hasActivation ? "VALID" : "EMPTY") on iPhone")
+    } else {
+        // handle error...
+    }
 }
 ```
 
@@ -242,11 +242,11 @@ To get an access token already stored on iPhone, you can use following code:
 
 ```swift
 self.powerAuthWatch.tokenStore.requestAccessToken(withName: "MyToken") { (token, error) in
-	if let token = token {
-		// the access token is valid
-	} else {
-		// an error occurred
-	}
+    if let token = token {
+        // the access token is valid
+    } else {
+        // an error occurred
+    }
 }
 ```
 
