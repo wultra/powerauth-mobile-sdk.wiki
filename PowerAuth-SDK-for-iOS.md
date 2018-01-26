@@ -844,25 +844,25 @@ class SessionManager: NSObject, WCSessionDelegate {
 
 *Note that the code above is very similar to its [[watchOS counterpart|PowerAuth-SDK-for-watchOS#prepare-watch-connectivity]]*
 
-The example is implementing only a minimum set of methods from `WCSessionDelegate` protocol to make message passing work. The important is, that at some point, your both (iOS & watchOS) applications has to call `SessionManager.shared.activateSession()` to make transfers possible. Once you activate your session on the device, you can use all APIs related to the communication.
+The example is implementing only a minimum set of methods from `WCSessionDelegate` protocol to make message passing work. The important is, that at some point, your both (iOS & watchOS) applications has to call `SessionManager.shared.activateSession()` to make transfers possible. Once you activate your session on the device, then you can use all APIs related to the communication.
 
 
 ### WCSession activation sequence
 
-This section of documentation will discuss right initialization sequence for various interoperating objects during your application's startup. It's recommended to follow those rules to make communication between iOS & watchOS reliable.
+In this chapter we will discuss right initialization sequence for various interoperating objects during your application's startup. It's recommended to follow those rules to make communication between iOS & watchOS reliable.
 
 #### tl;dr
 
 On the application's startup:
 
 1. Instantiate and configure all `PowerAuthSDK` instances and especially ones to be synchronized with Apple Watch.
-2. Activate `WCSession`: get default object, assign delegate and call `activate()`
+2. Activate `WCSession`, so get the default instance, assign your delegate and call `activate()`
 3. Wait for session's activation in your delegate
 4. Now you can use watch related methods from PowerAuth SDK for iOS. For example, you can use lazy method to send status of activation to the watch device.
 
 #### Implementation details
 
-Due to our internal implementation details, each `PowerAuthSDK` instance is registered to `PA2WCSessionManager` for incoming message processing. The registration is done in object's designated init method and the de-registration is automatic, after the SDK object is destroyed. This technique works great, but depends on existence of right object at a right time.
+Due to our internal implementation details, each `PowerAuthSDK` instance is registered to `PA2WCSessionManager` for incoming message processing. The registration is done in object's designated init method and the de-registration is automatic, after the SDK object is destroyed. This technique works great, but depends on existence of right object at the right time.
 
 So, once you activate `WCSession`, your `WCSessionDelegate` is going to get messages (on the background thread), received from the counterpart watch device. The reason why we're highlighting importance of right activation sequence is fact, that your watchOS application can wake up its iOS counterpart, so it's highly possible, that some messages will be available right at the application's startup. If you don't follow our rules and you'll not prepare your `PowerAuthSDK` instances before the `WCSession` is activated, then a couple of messages may be lost. 
 
