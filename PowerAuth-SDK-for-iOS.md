@@ -10,20 +10,30 @@
 - [Device Activation](#activation)
 - [Requesting Device Activation Status](#requesting-activation-status)
 - [Data Signing](#data-signing)
-  - [Symmetric Multi-Factor Signature](#symmetric-multi-factor-signature)
-  - [Asymmetric Private Key Signature](#asymmetric-private-key-signature)
-  - [Symmetric Offline Multi-Factor Signature](#symmetric-offline-multi-factor-signature)
-  - [Verify server signed data](#verify-server-signed-data)
+   - [Symmetric Multi-Factor Signature](#symmetric-multi-factor-signature)
+   - [Asymmetric Private Key Signature](#asymmetric-private-key-signature)
+   - [Symmetric Offline Multi-Factor Signature](#symmetric-offline-multi-factor-signature)
+   - [Verify server signed data](#verify-server-signed-data)
 - [Password Change](#password-change)
 - [Touch ID Setup](#touch-id-setup)
 - [Device Activation Removal](#activation-removal)
 - [End-To-End Encryption](#end-to-end-encryption)
 - [Secure Vault](#secure-vault)
 - [Token Based Authentication](#token-based-authentication)
+- [Apple Watch Support](#apple-watch-support)
+   - [Prepare Watch Connectivity](#prepare-watch-connectivity)
+   - [WCSession activation sequence](#wcsession-activation-sequence)
+   - [Sending Session status to Watch](#sending-session-status-to-watch)
+   - [Sending Token to Watch](#sending-token-to-watch)
+   - [Removing Token from Watch](#removing-token-from-watch)
 - [Common SDK Tasks](#common-sdk-tasks)
 - [Additional Features](#additional-features)
 
-If you're looking for documentation related to iOS Extensions, please [[go to a separate document|PowerAuth-SDK-for-iOS-Extensions]].
+Related documents:
+
+- [[PowerAuth SDK for iOS App Extensions|PowerAuth-SDK-for-iOS-Extensions]]
+- [[PowerAuth SDK for watchOS|PowerAuth-SDK-for-watchOS]]
+
 
 ## Installation
 
@@ -755,6 +765,191 @@ tokenStore.removeAllLocalTokens()
 Note that removing tokens locally you'll loose control about tokens stored on the server. 
 
 
+## Apple Watch Support
+
+This part of the documentation explains how to add support for Apple Watch into your PowerAuth powered IOS application. 
+
+### Prepare Watch Connectivity
+
+The PowerAuth SDK for iOS is using [WatchConnectivity framework](https://developer.apple.com/documentation/watchconnectivity) to achieve data synchronisation between iPhone and Apple Watch device. If you're not familiar with this framework, then please take a look at least at [WCSession](https://developer.apple.com/documentation/watchconnectivity/wcsession) and [WCSessionDelegate](https://developer.apple.com/documentation/watchconnectivity/wcsessiondelegate) interfaces, before you start.
+
+The PowerAuth SDK doesn't manage state of `WCSession` and doesn't set delegate to the session's singleton instance. It's up to you to properly configure and activate default session, but the application has to cooperate with PowerAuth SDK to process the messages received from the counterpart device. To do this, PowerAuth SDKs on both sides providing `PA2WCSessionManager` class which can help you process all incoming messages. Here's an example, how you can implement simple `SessionManager` for IOS:
+
+```swift
+import Foundation
+import WatchConnectivity
+// PowerAuth2 framework is available since PA2-SDK ver 0.18.0
+// For 0.17.x versions, you have to add #import "PA2WCSessionManager.h" 
+// to your bridging header to make class visible in swift
+import PowerAuth2
+
+class SessionManager: NSObject, WCSessionDelegate {
+
+    static let shared = SessionManager()
+
+    private let session: WCSession? = WCSession.isSupported() ? WCSession.default : nil
+    
+    // Returns false, when session is not available on the device.
+    func activateSession() -> Bool {
+        session?.delegate = self
+        session?.activate()
+        return session != nil
+    }
+    
+    // MARK: - WCSessionDelegate
+    
+    func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {
+        if activationState == .activated {
+            // now you can use WCSession for communication, send status of session to watch, etc...
+        }
+    }
+
+    func sessionDidBecomeInactive(_ session: WCSession) {
+        // session is now inactive
+    }
+    
+    func sessionDidDeactivate(_ session: WCSession) {
+        // session is now deactivated
+    }
+    
+    func session(_ session: WCSession, didReceiveMessageData messageData: Data) {
+        // Try to process PowerAuth messages...
+        if PA2WCSessionManager.sharedInstance.processReceivedMessageData(messageData, replyHandler: nil) {
+            return // processed...
+        }
+        // Other SDKs, or your own messages can be handler here...
+        print("SessionManager.didReceiveMessageData did not process message.")
+    }
+    
+    func session(_ session: WCSession, didReceiveMessageData messageData: Data, replyHandler: @escaping (Data) -> Void) {
+        // Try to process PowerAuth messages...
+        if PA2WCSessionManager.sharedInstance.processReceivedMessageData(messageData, replyHandler: replyHandler) {
+            return // processed...
+        }
+        // Other SDKs, or your own messages can be handler here...
+        print("SessionManager.didReceiveMessageData did not process message. Responding with empty data")
+        replyHandler(Data())
+    }
+    
+    func session(_ session: WCSession, didReceiveUserInfo userInfo: [String : Any] = [:]) {
+        // Try to process PowerAuth messages...
+        if PA2WCSessionManager.sharedInstance.processReceivedUserInfo(userInfo) {
+            return // processed...
+        }
+        // Other SDKs, or your own messages can be handler here...
+        print("SessionManager.didReceiveUserInfo did not process message.")
+    }
+}
+```
+
+*Note that he code above is very similar to its [[watchOS counterpart|PowerAuth-SDK-for-watchOS#prepare-watch-connectivity]])*
+
+The example is implementing only a minimum set of methods from `WCSessionDelegate` protocol to make message passing work. The important is, that at some point, your both (iOS & watchOS) applications has to call `SessionManager.shared.activateSession()` to make transfers possible. Once you activate your session on the device, you can use all APIs related to the communication.
+
+
+### WCSession activation sequence
+
+This section of documentation will discuss right initialization sequence for various interoperating objects during your application's startup. It's recommended to follow those rules to make communication between iOS & watchOS reliable.
+
+#### tl;dr
+
+On the application's startup:
+
+1. Instantiate and configure all `PowerAuthSDK` instances and especially ones to be synchronized with Apple Watch.
+2. Activate `WCSession`: get default object, assign delegate and call `activate()`
+3. Wait for session's activation in your delegate
+4. Now you can use watch related methods from PowerAuth SDK for iOS. For example, you can use lazy method to send status of activation to the watch device.
+
+#### Implementation details
+
+Due to our internal implementation details, each `PowerAuthSDK` instance is registered to `PA2WCSessionManager` for message subscription. The registration is done in object's designated init method and the de-registration is automatic, after the SDK object is destroyed. This technique works great, but depends on existence of right object at right time.
+
+So, once you activate `WCSession`, your `WCSessionDelegate` is going to get messages received from counterpart watch device, on the background thread. The reason why we're stressing on right activation sequence is fact, that your watchOS application can wake up its iOS counterpart and therefore this messages will be available right at the application's startup. If you don't follow our rules and you'll not prepare your `PowerAuthSDK` instances before the `WCSession` is activated, then some messages may be ignored.
+
+Fortunately, the situation on watchOS side is much easier, because all incoming messages are processed in one special service class, which is always available.
+
+
+
+### Sending Session status to Watch
+
+Before you start using PowerAuth on watchOS, it's recommended to send information about PowerAuth activation from iPhone to Apple Watch. The information transmitted to the watch is very limited. In fact, on watchOS side, you can check only whether the activation on iPhone is locally present or not. It is recommended to keep this status up to date as much as possible. That typically means that you may send status every time you complete or remove the activation.
+
+To send current status of the activation, use following code:
+
+```swift
+if !PowerAuthSDK.sharedInstance().sendActivationStatusToWatch() {
+    // send message has not been issued, WCSession is probably not available / active
+} else {
+    // message has been issued and it's guaranteed that it will be delivered to watch
+}
+```
+
+There's also asynchronous version, but watch device has to be reachable at the time of the call:
+```swift
+PowerAuthSDK.sharedInstance().sendActivationStatusToWatch { (error) in
+    if let error = error {
+        // handle error, otherwise the transfer was OK
+    }
+}
+```
+
+*Note that sending status of `PowerAuthSDK` instance which has no activation also effectively remove all associated tokens from Apple Watch.*
+
+
+
+### Sending Token to Watch
+
+Once you have a `PowerAuthToken` object, use following code to send it to the Apple Watch:
+
+```swift
+if let token = tokenStore.localToken(withName: "MyToken") {
+    if !token.sendToWatch() {
+        // send message has not been issued, WCSession is probably not available / active
+    } else {
+        // message has been issued and it's guaranteed that it will be delivered to watch
+    }
+}
+```
+
+You can also use different variant of method with a completion block, but you have to be sure, that the Apple Watch is reachable at the time of call, otherwise the error is returned:
+
+```swift
+if let token = tokenStore.localToken(withName: "MyToken") {
+    token.sendToWatch { (error) in
+        if let error = error {
+            // handle error, otherwise the transfer was OK
+        }
+    }
+}
+```
+
+### Removing Token from Watch
+
+You can remotely remove token from paired Apple Watch:
+
+```swift
+if let token = tokenStore.localToken(withName: "MyToken") {
+    if !token.removeFromWatch() {
+        // send message has not been issued, WCSession is probably not available / active
+    } else {
+        // message has been issued and it's guaranteed that it will be delivered to watch
+    }
+}
+```
+
+There's also asynchronous version, but paired watch has to be reachable at the time of the call:
+
+```swift
+if let token = tokenStore.localToken(withName: "MyToken") {
+    token.removeFromWatch { (error) in
+        if let error = error {
+            // handle error, otherwise the transfer was OK
+        }
+    }
+}
+```
+
+
 ## Common SDK Tasks
 
 ### Error Handling
@@ -889,7 +1084,7 @@ It is sometimes useful to switch PowerAuth SDK to a DEBUG build configuration, t
 - **CocoaPods:** you can temporarily switch to a dedicated `pod 'PowerAuth2-Debug'`
 - **Manual installation:** Xcode is matching build configuration across all nested projects, so you usually don't need to care about the configuration switching.
 
-The DEBUG build is usually helpful during the application development, but on other side, it's highly unwanted in production applications. For this purpose, the `PA2System.isInDebug()` method provides an information, whether the PowerAuth library was compiled in DEBUG configuration. It is a good practice to check this flag and crash the process when the production application is liked against the DEBUG PowerAuth:
+The DEBUG build is usually helpful during the application development, but on other side, it's highly unwanted in production applications. For this purpose, the `PA2System.isInDebug()` method provides an information, whether the PowerAuth library was compiled in DEBUG configuration. It is a good practice to check this flag and crash the process when the production application is linked against the DEBUG PowerAuth:
 
 ```swift
 #if YOUR_APPSTORE_BUILD_FLAG

@@ -4,4 +4,5 @@ In order to connect to the [PowerAuth 2.0](http://powerauth.com) service, mobile
 
 - [[PowerAuth SDK for iOS Apps|PowerAuth-SDK-for-iOS]]
 - [[PowerAuth SDK for iOS Extensions|PowerAuth-SDK-for-iOS-Extensions]]
+- [[PowerAuth SDK for watchOS Apps|PowerAuth-SDK-for-watchOS]]
 - [[PowerAuth SDK for Android Apps|PowerAuth-SDK-for-Android]]

@@ -1,5 +1,6 @@
 ## Integration Tutorials
 
-- [[PowerAuth SDK for iOS Apps|PowerAuth-SDK-for-iOS]]
-- [[PowerAuth SDK for iOS Extensions|PowerAuth-SDK-for-iOS-Extensions]]
-- [[PowerAuth SDK for Android Apps|PowerAuth-SDK-for-Android]]
+- [[iOS Applications|PowerAuth-SDK-for-iOS]]
+- [[iOS App Extensions|PowerAuth-SDK-for-iOS-Extensions]]
+- [[watchOS Applications|PowerAuth-SDK-for-watchOS]]
+- [[Android Applications|PowerAuth-SDK-for-Android]]

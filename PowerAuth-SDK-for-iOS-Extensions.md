@@ -8,8 +8,17 @@
    - [Configure PowerAuth for Extension](#configure-powerauth-for-extension)
 - [Getting Device Activation Status](#getting-device-activation-status)
 - [Token Based Authentication](#token-based-authentication)
+   - [Getting token](#getting-token)
+   - [Generating authorization header](#generating-authorization-header)
+   - [Removing token locally](#removing-token-locally)
 - [Common SDK Tasks](#common-sdk-tasks)
 - [Troubleshooting](#troubleshooting)
+
+Related documents:
+
+- [[PowerAuth SDK for iOS|PowerAuth-SDK-for-iOS]]
+- [[PowerAuth SDK for watchOS|PowerAuth-SDK-for-watchOS]]
+
 
 ## Installation
 
@@ -50,23 +59,23 @@ $ pod install
 
 ### Manual
 
-If you prefer not to use CocoaPods as dependency manager, you can integrate Extensiosns SDK into your project manually as a git [submodule](http://git-scm.com/docs/git-submodule). 
+If you prefer not to use CocoaPods as dependency manager, you can integrate Extensions SDK into your project manually as a git [submodule](http://git-scm.com/docs/git-submodule). 
 
 #### Git submodules
 
 The integration process is quite similar to integration of our IOS library:
 
 1. Open up Terminal.app and go to your top-level project directory and add the library as a submodule:
-	```sh
-	$ git submodule add https://github.com/lime-company/powerauth-mobile-sdk.git PowerAuthLib
-	$ git submodule update --init --recursive 
-	```
-	First command will clone PowerAuth SDK into `PowerAuthLib` folder and second, will update all nested submodules. We're expecting that you already did this when you integrated PowerAuth into your application.
-	
+    ```sh
+    $ git submodule add https://github.com/lime-company/powerauth-mobile-sdk.git PowerAuthLib
+    $ git submodule update --init --recursive 
+    ```
+    First command will clone PowerAuth SDK into `PowerAuthLib` folder and second, will update all nested submodules. We're expecting that you already did this when you integrated PowerAuth into your application.
+    
 2. Open the new `PowerAuthLib` folder, and go to `proj-xcode` sub-folder
 3. Drag the `PowerAuthExtensionSdk.xcodeproj` project file into **Project Navigator** of your application's Xcode project. It should appear nested underneath your application's blue project icon.
 4. Select your application project in the Project Navigator to navigate to the target configuration window and select the extension's target under the **TARGETS** heading in the sidebar.
-5. Now select **Build Phases** tab and expand **Target Dependencies** section. Click on the "Plus Sign" and choose **"PowerAuth2ForExtensions"** framework from the **"PowerAuthExtensionSdk"** project. Look for a suitcase icon representing framework and don't make a mistake by adding pure static library.
+5. Now select **Build Phases** tab and expand **Target Dependencies** section. Click on the "Plus Sign" and choose **"PowerAuth2ForExtensions"** framework from the **"PowerAuthExtensionSdk"** project.
 6. Next, in the same **Build Phases** tab expand **Link With Libraries** section. Click on the "Plus Sign" and choose **"PowerAuth2ForExtensions.framework"** from the **"PowerAuthExtensionSdk"** project.
 
 
@@ -194,10 +203,6 @@ if let header = token.generateHeader() {
 }
 ```
 
-### Removing token from server
-
-The token store exposes `removeAccessToken()` method, but the implementation always returns `PA2ErrorCodeInvalidToken` error. 
-
 ### Removing token locally
 
 To remove token locally, you can simply use following code:
@@ -211,6 +216,11 @@ tokenStore.removeAllLocalTokens()
 ```
 
 Note that removing tokens locally you'll loose control about tokens stored on the server. This is the same situation as in application.
+
+### Removing token from server
+
+The token store exposes `removeAccessToken()` method, but the implementation always returns `PA2ErrorCodeInvalidToken` error.
+
 
 
 ## Common SDK Tasks
@@ -227,7 +237,7 @@ It is sometimes useful to switch Extensions SDK to a DEBUG build configuration, 
 - **CocoaPods:** we currently don't provide DEBUG pod. This will be resolved in some future versions of Extensions SDK.
 - **Manual installation:** Xcode is matching build configuration across all nested projects, so you usually don't need to care about the configuration switching.
 
-The DEBUG build is usually helpful during the application development, but on other side, it's highly unwanted in production applications. For this purpose, the `PA2ExtensionLibrary.isInDebug()` method provides an information, whether the PowerAuth for Extensions library was compiled in DEBUG configuration. It is a good practice to check this flag and crash the process when the production application is liked against the DEBUG library:
+The DEBUG build is usually helpful during the application development, but on other side, it's highly unwanted in production applications. For this purpose, the `PA2ExtensionLibrary.isInDebug()` method provides an information, whether the PowerAuth for Extensions library was compiled in DEBUG configuration. It is a good practice to check this flag and crash the process when the production application is linked against the DEBUG library:
 
 ```swift
 #if YOUR_APPSTORE_BUILD_FLAG
