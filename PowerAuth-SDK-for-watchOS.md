@@ -196,6 +196,7 @@ The `hasValidActivation()` method is synchronous and reflects only actual state 
 
 ```swift
 // Lazy version
+
 if !self.powerAuthWatch.updateActivationStatus() {
     // message has not been issued, WCSession is probably not available / active
 } else {
@@ -268,7 +269,7 @@ if let header = token.generateHeader() {
 To remove token locally, you can simply use following code:
 
 ```swift
-let tokenStore = this.powerAuthExt.tokenStore
+let tokenStore = this.powerAuthWatch.tokenStore
 // Remove just one token
 tokenStore.removeLocalToken(withName: "MyToken")
 // Remove all local tokens
@@ -292,7 +293,7 @@ You can follow the same practices as for iOS SDK because Watch SDK codebase is s
 
 ### Debug build detection
 
-It is sometimes useful to switch Extensions SDK to a DEBUG build configuration, to get more logs from the library:
+It is sometimes useful to switch Watch SDK to a DEBUG build configuration, to get more logs from the library:
 
 - **CocoaPods:** we currently don't provide DEBUG pod. This will be resolved in some future versions of Watch SDK.
 - **Manual installation:** Xcode is matching build configuration across all nested projects, so you usually don't need to care about the configuration switching.
