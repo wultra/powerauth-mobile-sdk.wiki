@@ -55,6 +55,8 @@ Then, run the following command:
 $ pod install
 ```
 
+*Note: Check [troubleshooting section](#cocoapods-integration-fails) of this document when `pod update` or `pod install` doesn't work.*
+
 ### Manual
 
 If you prefer not to use CocoaPods as dependency manager, you can integrate Watch SDK into your project manually as a git [submodule](http://git-scm.com/docs/git-submodule). 
@@ -80,7 +82,7 @@ The integration process is quite similar to integration of our library for IOS:
 
 ## Configuration
 
-The Watch SDK shares several source codes and configuration principles with a main iOS SDK. So, you can prepare the same set of constants as you're already using in your IOS application. The SDK provides just a limited functionality for watch app (for example, you cannot create an activation or calculate a full PowerAuth signature from a watch application) and to do that it requires that your application's code will participate on data synchronization.
+The Watch SDK shares several source codes and configuration principles with main iOS SDK. So, you can prepare the same set of constants as you're already using in your IOS application. The SDK provides just a limited functionality for watch app (for example, you cannot create an activation or calculate a full PowerAuth signature from a watch application) and to do that it requires that your application's code will participate on data synchronization.
 
 ### Prepare Watch Connectivity
  
@@ -320,3 +322,25 @@ This section of document contains a various workarounds and tips for Watch SDK u
 
 You should check recommendations about [WCSession's activation sequence on IOS](PowerAuth-SDK-for-iOS#wcsession-activation-sequence).
 
+### Cocoapods integration fails
+
+In case that `pod update` fails on various errors, try following workarounds:
+
+- Update your pod tool at first:
+  ```bash
+  $ echo before `pod --version`
+  $ sudo gem install cocoapods
+  $ echo after  `pod --version`
+  ```
+
+- Clean your pod cache. You can remove one specific pod from cache, or clean it all:
+  ```bash
+  $ pod cache clean PowerAuth2
+  $ pod cache clean PowerAuth2ForWatch
+  $ pod cache clean PowerAuth2ForExtensions
+  $ pod cache clean --all
+  ```
+
+- Try to run `pod update` for twice. The cocoapods tool is mystery and sometimes just doesn't work as you would expect.
+
+- You can switch to [Carthage](https://github.com/Carthage/Carthage) for dependency management. It's simpler, better & faster :)
