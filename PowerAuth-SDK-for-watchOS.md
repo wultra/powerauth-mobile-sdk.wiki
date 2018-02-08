@@ -333,6 +333,11 @@ In case that `pod update` fails on various errors, try following workarounds:
   $ echo after  `pod --version`
   ```
 
+- To reveal more details about the problem, try to run update with a verbose switch:
+  ```bash
+   $ pod update --verbose
+  ```
+
 - Clean your pod cache. You can remove one specific pod from cache, or clean it all:
   ```bash
   $ pod cache clean PowerAuth2
