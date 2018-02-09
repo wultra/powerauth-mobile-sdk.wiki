@@ -181,7 +181,7 @@ class InterfaceController: WKInterfaceController {
 
 **IMPORTANT**: The configuration used above must match configuration used in the IOS application otherwise `PowerAuthWatchSDK` instance will never be synchronized with its iOS counterpart. Take a special care of `instanceId` property, which **has to match with value from iPhone**. By default, PowerAuth for iOS is using application's bundle-id, so don't make a mistake and don't use watchOS application's bundle identifier. 
 
-The Watch SDK doesn't provide a shared instance for `PowerAuthWatchSDK` class and therefore you have to manage that instance on your own. The example above shows a beginning of controller implementing simple WatchKit scene. For all other code examples, we're going to use `this.powerAuthWatch` as properly initialized instance of `PowerAuthWatchSDK` object.
+The Watch SDK doesn't provide a shared instance for `PowerAuthWatchSDK` class and therefore you have to manage that instance on your own. The example above shows a beginning of controller implementing simple WatchKit scene. For all other code examples, we're going to use `self.powerAuthWatch` as properly initialized instance of `PowerAuthWatchSDK` object.
 
 
 ## Getting Device Activation Status
@@ -189,7 +189,7 @@ The Watch SDK doesn't provide a shared instance for `PowerAuthWatchSDK` class an
 Unlike the iOS SDK, the Watch SDK provides only a limited information about activation status. You can actually check only whether there's locally stored activation on iPhone, or not: 
 
 ```swift
-if this.powerAuthWatch.hasValidActivation() {
+if self.powerAuthWatch.hasValidActivation() {
     // main application has a valid activation locally stored
 }
 ```
@@ -234,7 +234,7 @@ The basic principles for working with tokens on watchOS are the same as for iOS 
 To get an access token already stored on watch device, you can use following code:
 
 ```swift
-if let token = this.powerAuthWatch.tokenStore.localToken(withName: "MyToken") {
+if let token = self.powerAuthWatch.tokenStore.localToken(withName: "MyToken") {
     // you have a token which can generate authorization headers
 }
 ```
@@ -271,7 +271,7 @@ if let header = token.generateHeader() {
 To remove token locally, you can simply use following code:
 
 ```swift
-let tokenStore = this.powerAuthWatch.tokenStore
+let tokenStore = self.powerAuthWatch.tokenStore
 // Remove just one token
 tokenStore.removeLocalToken(withName: "MyToken")
 // Remove all local tokens
