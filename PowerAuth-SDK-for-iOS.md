@@ -73,7 +73,7 @@ If you prefer not to use CocoaPods as dependency manager, you can integrate Powe
     First command will clone PowerAuth SDK into `PowerAuthLib` folder and second, will update all nested submodules.
     
 2. Open the new `PowerAuthLib` folder, and go to `proj-xcode` sub-folder
-3. Drag the `PowerAuthlib.xcodeproj` project file into **Project Navigator** of your application's Xcode project. It should appear nested underneath your application's blue project icon.
+3. Drag the `PowerAuthLib.xcodeproj` project file into **Project Navigator** of your application's Xcode project. It should appear nested underneath your application's blue project icon.
 4. Select your application project in the Project Navigator to navigate to the target configuration window and select the extension's target under the **TARGETS** heading in the sidebar.
 5. Now select **Build Phases** tab and expand **Target Dependencies** section. Click on the "Plus Sign" and choose **"PowerAuth2"** framework from the **"PowerAuthLib"** project.
 6. Next, in the same **Build Phases** tab expand **Link With Libraries** section. Click on the "Plus Sign" and choose **"PowerAuth2.framework"** from the **"PowerAuthLib"** project.
