@@ -15,7 +15,7 @@
    - [Symmetric Offline Multi-Factor Signature](#symmetric-offline-multi-factor-signature)
    - [Verify server signed data](#verify-server-signed-data)
 - [Password Change](#password-change)
-- [Touch ID Setup](#touch-id-setup)
+- [Biometry Setup](#biometry-setup)
 - [Device Activation Removal](#activation-removal)
 - [End-To-End Encryption](#end-to-end-encryption)
 - [Secure Vault](#secure-vault)
@@ -224,7 +224,7 @@ do {
 }
 ```
 
-This code has created activation with two factors: possession (key stored using a key derived from a device fingerprint) and knowledge (password, in our case a simple PIN code). If you would like to enable Touch ID support at this moment, use following code instead of the one above:
+This code has created activation with two factors: possession (key stored using a key derived from a device fingerprint) and knowledge (password, in our case a simple PIN code). If you would like to enable Touch or Face ID support at this moment, use following code instead of the one above:
 
 ```swift
 do {
@@ -449,25 +449,25 @@ PowerAuthSDK.sharedInstance().unsafeChangePassword(from: oldPassword, to: newPas
 
 **Now, beware!** Since the device does not know the actual old password, you need to make sure that the old password is validated before you use it in `unsafeChangePassword`. In case you provide a wrong old password, it will be used to decrypt the original data and these data will be encrypted using a new password. As a result, the activation data will be broken and irreversibly lost.
 
-## Touch ID Setup
+## Biometry Setup
 
-PowerAuth SDK for iOS provides an abstraction on top of the base Touch ID support. While the authentication / data signing itself is nicely and transparently embedded in `PowerAuthAuthentication` object used in [regular request signing](#data-signing), other Touch ID related processes require their own API.
+PowerAuth SDK for iOS provides an abstraction on top of the base Touch and Face ID support. While the authentication / data signing itself is nicely and transparently embedded in `PowerAuthAuthentication` object used in [regular request signing](#data-signing), other biometry related processes require their own API.
 
-### Check Touch ID Status
+### Check Biometry Status
 
-You have to check for Touch ID on three levels:
+You have to check for biometry on three levels:
 
-- **System Availability**: If Touch ID is present on the system and if iOS version is 9+.
+- **System Availability**: If Touch ID is present on the system and if iOS version is 9+, or 11+ for Face ID
 - **Activation Availability**: If biometry factor data are available for given activation.
 - **Application Availability**: If user decided to use Touch ID for given app. _(optional)_
 
 PowerAuth SDK for iOS provides code for first two of these checks.
 
-To check if you can use Touch ID on the system, use following code from `PA2Keychain` class:
+To check if you can use biometry on the system, use following code from `PA2Keychain` class:
 
 ```swift
-// Is Touch ID available and iOS version 9+?
-let canUseTouchId = PA2Keychain.canUseTouchId()
+// Is biometry available and iOS version 9+?
+let canUseBiometry = PA2Keychain.canUseBiometricAuthentication
 ```
 
 To check if given activation has biometry factor related data available, use following code:
@@ -477,13 +477,13 @@ To check if given activation has biometry factor related data available, use fol
 let hasBiometryFactor = PowerAuthSDK.sharedInstance().hasBiometryFactor()
 ```
 
-The last check is fully under your control. By keeping the Touch ID settings flag, for example a `BOOL` in `NSUserDefaults`, you are able to show expected user Touch ID status (in disabled state, though) even in the case Touch ID is not enabled or when no fingers are enrolled on the device.
+The last check is fully under your control. By keeping the biometry settings flag, for example a `BOOL` in `NSUserDefaults`, you are able to show expected user Touch or Face ID status (in disabled state, though) even in the case biometry is not enabled or when no finger or face is enrolled on the device.
 
-### Enable Touch ID
+### Enable Biometry
 
-In case an activation does not yet have biometry related factor data and you would like to enable Touch ID support, device must first retrieve the original private key from the secure vault for the purpose of key derivation. As a result, you have to use successful 2FA with password to enable Touch ID support.
+In case an activation does not yet have biometry related factor data and you would like to enable Touch or Face ID support, device must first retrieve the original private key from the secure vault for the purpose of key derivation. As a result, you have to use successful 2FA with password to enable biometry support.
 
-Use following code to enable biometric authentication using Touch ID:
+Use following code to enable biometric authentication:
 
 ```swift
 // Establish biometric data using provided password
@@ -496,12 +496,12 @@ PowerAuthSDK.sharedInstance().addBiometryFactor("1234") { (error) in
 }
 ```
 
-### Disable Touch ID
+### Disable Biometry
 
-You can remove biometry related factor data used by Touch ID support by simply removing the related key locally, using this one-liner:
+You can remove biometry related factor data used by Touch or Face ID support by simply removing the related key locally, using this one-liner:
 
 ```swift
-// Remove bimetric data
+// Remove biometric data
 PowerAuthSDK.sharedInstance().removeBiometryFactor()
 ```
 
@@ -541,7 +541,7 @@ self.httpClient.post(null, "/custom/activation/remove") { (error) in
 
 ### Removal via Signed Request
 
-PowerAuth 2.0 Standard RESTful API has a default endpoint `/pa/activation/remove` for an activation removal. This endpoint uses a signature verification for looking up the activation to be removed. The benefit of this method is that it is already present in both PowerAuth SDK for iOS and PowerAuth 2.0 Standard RESTful API - nothing has to be programmed. Also, user does not have to be logged in to use it. However, user has to authenticate using 2FA with either password or Touch ID.
+PowerAuth 2.0 Standard RESTful API has a default endpoint `/pa/activation/remove` for an activation removal. This endpoint uses a signature verification for looking up the activation to be removed. The benefit of this method is that it is already present in both PowerAuth SDK for iOS and PowerAuth 2.0 Standard RESTful API - nothing has to be programmed. Also, user does not have to be logged in to use it. However, user has to authenticate using 2FA with either password or biometry.
 
 Use following code for an activation removal using signed request:
 
@@ -1015,11 +1015,11 @@ if (error == nil) {
             case PA2ErrorCodeKeychain:
                 print("Error code for keychanin related errors")
 
-            case PA2ErrorCodeTouchIDNotAvailable:
-                print("Error code for TouchID not available error")
+            case PA2ErrorCodeBiometryNotAvailable:
+                print("Error code for TouchID/FaceID not available error")
 
-            case PA2ErrorCodeTouchIDCancel:
-                print("Error code for TouchID action cancel error")
+            case PA2ErrorCodeBiometryCancel:
+                print("Error code for TouchID/FaceID action cancel error")
 
             case PA2ErrorCodeOperationCancelled:
                 print("Error code for cancelled operations")
