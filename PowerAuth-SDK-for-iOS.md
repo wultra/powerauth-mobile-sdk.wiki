@@ -99,26 +99,19 @@ To disable Bitcode, go to your project `Build Settings`, search for `Enable Bitc
 
 ### Force Bridging Header in Swift Projects
 
-PowerAuth SDK for iOS is written in Objective-C. We decided to stick with this language because of its better integration with low-level C++ code. As a result, you need to use "bridging header" in case your project uses Swift. In case you do not have a bridging header yet, add a dummy Objective-C file to your project and Xcode will generate the correct file for you.
+Since PowerAuth SDK for iOS version `0.18.0`, bridging header is no longer required for library integration. You need to simply import appropriate module:
 
-To add a dummy Objective-C file to your project and generate the bridging header:
-
-1. Select `File > New > File`.
-2. Chose `Objective-C File` in `iOS` scope.
-3. Chose any name, for example `TempFile` of an `Empty file` type.
-4. Click `Next` and confirm the path in your project by clicking `Create`.
-5. When prompted, click `Create Bridging Header`.
-6. Delete the `TempFile.m` file from your project (you can move it to trash).
-
-[[images/ios_manual_06_bridging_header.png]]
-
-You should now have a new file called `${YOUR_PROJECT_NAME}-Bridging-Header.h`. Add following import to it:
-
-```objc
-#import "PowerAuthSDK.h"
+```swift
+// swift
+import PowerAuth2
 ```
 
-From now on, you can use `PowerAuthSDK` class in your project.
+```objc
+// Objective-C
+#import <PowerAuth2/PowerAuth2.h>
+```
+
+From now on, you can use `PowerAuthSDK` and other classes in your project.
 
 ## Configuration
 
