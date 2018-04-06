@@ -793,7 +793,3 @@ PasswordStrength strength = PasswordUtil.evaluateStrength("1234", PasswordType.P
 Passwords that are `INVALID` should block the progress. You should translate `WEAK` passwords to UI warnings (not blocking progress), `NORMAL` passwords to OK state, and `STRONG` passwords to rewarding UI message (so that we appreciate user selected strong password, without pushing the user to selecting strong password too hard).
 
 Of course, you may apply any additional measures for the password validity and strength on top of the logics we provide.
-
-## Contacts
-
-Do you need help with PowerAuth SDK for Android? Do not hesitate to contact Petr Dvorak at petr@lime-company.eu.

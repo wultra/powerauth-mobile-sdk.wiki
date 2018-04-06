@@ -1089,7 +1089,3 @@ The DEBUG build is usually helpful during the application development, but on ot
     }
 #endif
 ```
-
-## Contacts
-
-Do you need help with PowerAuth SDK for iOS? Do not hesitate to contact Petr Dvorak at petr@lime-company.eu.
