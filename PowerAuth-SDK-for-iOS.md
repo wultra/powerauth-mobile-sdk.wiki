@@ -73,17 +73,10 @@ If you prefer not to use CocoaPods as dependency manager, you can integrate Powe
     First command will clone PowerAuth SDK into `PowerAuthLib` folder and second, will update all nested submodules.
     
 2. Open the new `PowerAuthLib` folder, and go to `proj-xcode` sub-folder
-3. Drag the `PowerAuthLib.xcodeproj` project file into **Project Navigator** of your application's Xcode project. It should appear nested underneath your application's blue project icon.
-4. Select your application project in the Project Navigator to navigate to the target configuration window and select the application target under the **TARGETS** heading in the sidebar.
-5. Select **Build settings** tab and look for **Header Search Paths**, double click on that property and the editing panel will appear on the screen. Click on the small plus sign and type following path to the text field:
-    ````
-    $(PROJECT_DIR)/PowerAuthLib/proj-xcode/Classes 
-    ````
-    Now select **Recursive** from the available options and leave paths editing panel. You can see that the project-relative path is expanded to the full path
-6. Next, select **Build Phases** tab (which is next to the **Build settings**) and expand **Target Dependencies** section. Click on the "Plus Sign" and choose "PowerAuth2" from the "PowerAuthLib" project.
-7. Now, in the **Build Phases** tab, expand **Link With Libraries** section and add following libraries (you can start typing the library name in the search box):
-    - `libPowerAuth2.a`
-    - `libc++.tbd`
+3. Drag the `PowerAuthlib.xcodeproj` project file into **Project Navigator** of your application's Xcode project. It should appear nested underneath your application's blue project icon.
+4. Select your application project in the Project Navigator to navigate to the target configuration window and select the extension's target under the **TARGETS** heading in the sidebar.
+5. Now select **Build Phases** tab and expand **Target Dependencies** section. Click on the "Plus Sign" and choose **"PowerAuth2"** framework from the **"PowerAuthLib"** project.
+6. Next, in the same **Build Phases** tab expand **Link With Libraries** section. Click on the "Plus Sign" and choose **"PowerAuth2.framework"** from the **"PowerAuthLib"** project.
 
 ## Post-installation steps
 
