@@ -1087,7 +1087,7 @@ Of course, you may apply any additional measures for the password validity and s
 
 It is sometimes useful to switch PowerAuth SDK to a DEBUG build configuration, to get more logs from the library:
 
-- **CocoaPods:** you can temporarily switch to a dedicated `pod 'PowerAuth2-Debug'`
+- **CocoaPods:** a majority of the SDK is distributed as source codes, so it will match your application's build configuration. Only a low level C++ codes and several wrapper classes on top of those are precompiled into static library. 
 - **Manual installation:** Xcode is matching build configuration across all nested projects, so you usually don't need to care about the configuration switching.
 
 The DEBUG build is usually helpful during the application development, but on other side, it's highly unwanted in production applications. For this purpose, the `PA2System.isInDebug()` method provides an information, whether the PowerAuth library was compiled in DEBUG configuration. It is a good practice to check this flag and crash the process when the production application is linked against the DEBUG PowerAuth:
