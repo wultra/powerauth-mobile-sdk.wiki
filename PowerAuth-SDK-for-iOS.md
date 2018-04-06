@@ -443,7 +443,9 @@ PowerAuth SDK for iOS provides an abstraction on top of the base Touch and Face 
 
 You have to check for biometry on three levels:
 
-- **System Availability**: If Touch ID is present on the system and if iOS version is 9+, or 11+ for Face ID
+- **System Availability**: 
+  - If Touch ID is present on the system and if iOS version is 9+ 
+  - If Face ID is present on the system and if iOS version is 11+
 - **Activation Availability**: If biometry factor data are available for given activation.
 - **Application Availability**: If user decided to use Touch ID for given app. _(optional)_
 
@@ -454,6 +456,14 @@ To check if you can use biometry on the system, use following code from `PA2Keyc
 ```swift
 // Is biometry available and iOS version 9+?
 let canUseBiometry = PA2Keychain.canUseBiometricAuthentication
+
+// Or alternative, to get supported biometry type
+let supportedBiometry = PA2Keychain.supportedBiometricAuthentication
+switch supportedBiometry {
+    case .touchID: print("You can use Touch ID")
+    case .faceID: print("You can use Face ID")
+    case .none: print("Biometry is not supported")
+}
 ```
 
 To check if given activation has biometry factor related data available, use following code:
