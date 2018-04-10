@@ -3,6 +3,7 @@
 - [Installation](#installation)
    - [CocoaPods Installation](#cocoapods)
    - [Manual Installation](#manual)
+   - [Carthage Installation](#carthage)
 - [Post-Installation steps](#post-installation-steps)
    - [Disabling bitcode](#disabling-bitcode)
    - [Force Bridging Header in Swift Projects](#force-bridging-header-in-swift-projects)
@@ -89,6 +90,15 @@ If you prefer not to use CocoaPods as dependency manager, you can integrate Powe
 4. Select your application project in the Project Navigator to navigate to the target configuration window and select the extension's target under the **TARGETS** heading in the sidebar.
 5. Now select **Build Phases** tab and expand **Target Dependencies** section. Click on the "Plus Sign" and choose **"PowerAuth2"** framework from the **"PowerAuthLib"** project.
 6. Next, in the same **Build Phases** tab expand **Link With Libraries** section. Click on the "Plus Sign" and choose **"PowerAuth2.framework"** from the **"PowerAuthLib"** project.
+
+### Carthage
+
+We provide a limited and experimental support for [Carthage dependency manager](https://github.com/Carthage/Carthage). The current problem with Carthage is that we cannot specify which Xcode project and which Scheme has to be used for particular library build. It kind of works automatically, but the build process is extremely slow and not reliable. So, if you still want to try integrate our library with Carghate, try following tips:
+
+- Add `github "lime-company/powerauth-mobile-sdk" "feature/carthage-build"` into your `Cartfile`. We're maintaining separate branch for Carthage builds, so if it's not up to date, please let us know. We'll update that branch as soon as possible. 
+- It's recommended to force Carthage to use submodules for library code checkouts. 
+- It's recommended to update only iOS platform (if possible). So try to run something like this: `carthage update --use-submodules --platform ios` 
+
 
 ## Post-installation steps
 
