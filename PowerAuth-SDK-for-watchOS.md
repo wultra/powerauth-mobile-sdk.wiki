@@ -49,7 +49,7 @@ target 'YourWatchAppTarget' do
   pod 'PowerAuth2ForWatch'
 end
 
-# Disable bitcode for iOS targets (also see chapter Disabling bitcode)
+# Disable bitcode for iOS targets (see iOS integration for details)
 post_install do |installer|
   installer.pods_project.targets.each do |target|
     if target.platform_name == :ios
