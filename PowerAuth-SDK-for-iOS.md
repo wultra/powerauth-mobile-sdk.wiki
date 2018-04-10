@@ -6,7 +6,7 @@
    - [Carthage Installation](#carthage)
 - [Post-Installation steps](#post-installation-steps)
    - [Disabling bitcode](#disabling-bitcode)
-   - [Force Bridging Header in Swift Projects](#force-bridging-header-in-swift-projects)
+   - [Include PowerAuth SDK in your sources](#include-powerauth-sdk-in-your-sources)
 - [SDK Configuration](#configuration)
 - [Device Activation](#activation)
 - [Requesting Device Activation Status](#requesting-activation-status)
@@ -112,9 +112,9 @@ To disable Bitcode, go to your project `Build Settings`, search for `Enable Bitc
 
 [[images/ios_manual_04_bitcode.png]]
 
-### Force Bridging Header in Swift Projects
+### Include PowerAuth SDK in your sources
 
-Since PowerAuth SDK for iOS version `0.18.0`, bridging header is no longer required for library integration. You need to simply import appropriate module:
+To use PowerAuth SDK, simply add following imports into your code:
 
 ```swift
 // swift
