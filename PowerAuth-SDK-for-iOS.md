@@ -59,7 +59,7 @@ post_install do |installer|
     if target.platform_name == :ios
       puts "Disabling bitcode for target  #{target.name}"
       target.build_configurations.each do |config|
-	    config.build_settings['ENABLE_BITCODE'] = 'NO'
+        config.build_settings['ENABLE_BITCODE'] = 'NO'
       end
     end
   end
