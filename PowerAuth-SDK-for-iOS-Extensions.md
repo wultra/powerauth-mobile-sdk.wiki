@@ -47,6 +47,18 @@ end
 target 'YourExtensionTarget' do
   pod 'PowerAuth2ForExtensions'
 end
+
+# Disable bitcode for iOS targets (also see chapter Disabling bitcode)
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    if target.platform_name == :ios
+      puts "Disabling bitcode for target  #{target.name}"
+      target.build_configurations.each do |config|
+        config.build_settings['ENABLE_BITCODE'] = 'NO'
+      end
+    end
+  end
+end
 ```
 
 Then, run the following command:
