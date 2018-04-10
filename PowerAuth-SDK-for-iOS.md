@@ -53,7 +53,7 @@ target '<Your Target App>' do
   pod 'PowerAuth2'
 end
 
-# Disable bitcode for iOS targets (see chapter Disabling bitcode)
+# Disable bitcode for iOS targets (also see chapter Disabling bitcode)
 post_install do |installer|
   installer.pods_project.targets.each do |target|
     if target.platform_name == :ios
@@ -1051,12 +1051,14 @@ if (error == nil) {
 
 ### Working with Invalid SSL Certificates
 
-Sometimes, you may need to develop or test you application against a service that runs over HTTPS protocol with invalid (self-signed) SSL certificate. By default, HTTP client used in PowerAuth SDK communication validates certificate. To disable the certificate validation, add following code just before your SDK instance configuration:
+Sometimes, you may need to develop or test you application against a service that runs over HTTPS protocol with invalid (self-signed) SSL certificate. By default, HTTP client used in PowerAuth SDK communication validates certificate. To disable the certificate validation, add following code just before your `PowerAuthSDK` instance configuration:
 
 ```swift
 // Set `PA2ClientSslNoValidationStrategy as the defauld client SSL certificate validation strategy`
 PA2ClientConfiguration.sharedInstance().sslValidationStrategy = PA2ClientSslNoValidationStrategy()
 ```
+
+*Note that since SDK version `0.18.0`, changing `PA2ClientConfiguration` no longer affects networking for previously instantiated `PowerAuthSDK` objects.* 
 
 ## Additional Features
 
