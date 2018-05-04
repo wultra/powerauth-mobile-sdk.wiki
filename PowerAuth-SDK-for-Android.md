@@ -366,11 +366,16 @@ Now the application has to show that calculated signature to the user and user h
 
 ### Verify server signed data
 
-This task is useful when you need to receive an arbitrary data from the server and you need to be sure that data has not been modified during the transmission. The PowerAuthSDK is providing a high level method for validating data and associated signature:  
+This task is useful when you need to receive an arbitrary data from the server and you need to be sure that you need to be sure that data has has been issued by the server. The PowerAuthSDK is providing a high level method for validating data and associated signature:  
 
 ```java
-if (!powerAuthSDK.verifyServerSignedData(data, signature)) {
-    // data is not signed with server's private master key
+// Validate data signed with the master server key
+if (powerAuthSDK.verifyServerSignedData(data, signature, true)) {
+    // data is signed with server's private master key
+}
+// Validate data signed with the personalized server key
+if (powerAuthSDK.verifyServerSignedData(data, signature, false)) {
+    // data is signed with server's private key
 }
 ```
 
