@@ -1,4 +1,4 @@
-## Integration Tutorials
+**Integration Tutorials**
 
 - [iOS Applications](./PowerAuth-SDK-for-iOS)
 - [iOS App Extensions](./PowerAuth-SDK-for-iOS-Extensions)
