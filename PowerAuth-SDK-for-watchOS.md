@@ -22,8 +22,8 @@ title: PowerAuth Mobile SDK for Apple Watch
 
 Related documents:
 
-- [[PowerAuth SDK for iOS|PowerAuth-SDK-for-iOS]] / or go directly to [[Apple Watch section|PowerAuth-SDK-for-iOS#apple-watch-support]]
-- [[PowerAuth SDK for iOS App Extensions|PowerAuth-SDK-for-iOS-Extensions]]
+- [PowerAuth SDK for iOS](PowerAuth-SDK-for-iOS.html) / or go directly to [Apple Watch section](PowerAuth-SDK-for-iOS.html#apple-watch-support)
+- [PowerAuth SDK for iOS App Extensions](PowerAuth-SDK-for-iOS-Extensions.html)
 
 
 ## Installation
@@ -161,7 +161,7 @@ class SessionManager: NSObject, WCSessionDelegate {
 }
 ```
 
-*Note that the code above is very similar to its [[iOS counterpart|PowerAuth-SDK-for-iOS#prepare-watch-connectivity]]*
+*Note that the code above is very similar to its [iOS counterpart](PowerAuth-SDK-for-iOS.html#prepare-watch-connectivity)*
 
 The example above is implementing only a minimum set of methods from `WCSessionDelegate` protocol to make message passing work. You also have to implement a very similar class for your IOS application. The important is, that at some point, your both iOS and watchOS applications has to call `SessionManager.shared.activateSession()` to make transfers possible. Once you activate your session on the device, you can use all APIs related to the communication.
 
