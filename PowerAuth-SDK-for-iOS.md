@@ -37,8 +37,8 @@ title: PowerAuth Mobile SDK for iOS Apps
 
 Related documents:
 
-- [PowerAuth SDK for iOS App Extensions](PowerAuth-SDK-for-iOS-Extensions.html)
-- [PowerAuth SDK for watchOS](PowerAuth-SDK-for-watchOS.html)
+- [PowerAuth SDK for iOS App Extensions](./PowerAuth-SDK-for-iOS-Extensions)
+- [PowerAuth SDK for watchOS](./PowerAuth-SDK-for-watchOS)
 
 
 ## Installation

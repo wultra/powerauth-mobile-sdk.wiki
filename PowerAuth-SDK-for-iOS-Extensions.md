@@ -21,8 +21,8 @@ title: PowerAuth Mobile SDK for iOS Extensions
 
 Related documents:
 
-- [PowerAuth SDK for iOS](PowerAuth-SDK-for-iOS.html)
-- [PowerAuth SDK for watchOS](PowerAuth-SDK-for-watchOS.html)
+- [PowerAuth SDK for iOS](./PowerAuth-SDK-for-iOS)
+- [PowerAuth SDK for watchOS](./PowerAuth-SDK-for-watchOS)
 
 
 ## Installation
@@ -192,7 +192,7 @@ if this.powerAuthExt.hasValidActivation() {
 
 ## Token Based Authentication
 
-WARNING: Before you start using access tokens, please visit our [wiki page for powerauth-crypto](https://github.com/lime-company/powerauth-crypto/wiki) for more information about this feature. You can also check documentation about tokens available in [PowerAuth SDK for iOS](PowerAuth-SDK-for-iOS#token-based-authentication.html)
+WARNING: Before you start using access tokens, please visit our [wiki page for powerauth-crypto](https://github.com/lime-company/powerauth-crypto/wiki) for more information about this feature. You can also check documentation about tokens available in [PowerAuth SDK for iOS](PowerAuth-SDK-for-iOS#token-based-authentication)
 
 
 ### Getting token

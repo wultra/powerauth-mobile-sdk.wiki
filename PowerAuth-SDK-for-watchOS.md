@@ -22,8 +22,8 @@ title: PowerAuth Mobile SDK for Apple Watch
 
 Related documents:
 
-- [PowerAuth SDK for iOS](PowerAuth-SDK-for-iOS.html) / or go directly to [Apple Watch section](PowerAuth-SDK-for-iOS.html#apple-watch-support)
-- [PowerAuth SDK for iOS App Extensions](PowerAuth-SDK-for-iOS-Extensions.html)
+- [PowerAuth SDK for iOS](./PowerAuth-SDK-for-iOS) / or go directly to [Apple Watch section](PowerAuth-SDK-for-iOS.html#apple-watch-support)
+- [PowerAuth SDK for iOS App Extensions](./PowerAuth-SDK-for-iOS-Extensions)
 
 
 ## Installation
