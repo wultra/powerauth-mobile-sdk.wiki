@@ -115,7 +115,7 @@ When the `Enable Bitcode` option is set to `YES`, your application is build to L
 
 To disable Bitcode, go to your project `Build Settings`, search for `Enable Bitcode` option and set value to `NO`.
 
-[[images/ios_manual_04_bitcode.png]]
+![Disable Bitcode in Xcode](https://github.com/lime-company/powerauth-mobile-sdk/wiki/images/ios_manual_04_bitcode.png)
 
 ### Include PowerAuth SDK in your sources
 
