@@ -1,3 +1,8 @@
+---
+layout: page
+title: PowerAuth Mobile SDK for iOS Apps
+---
+
 ## Table of Contents
 
 - [Installation](#installation)
@@ -74,17 +79,17 @@ $ pod install
 
 ### Manual
 
-If you prefer not to use CocoaPods as dependency manager, you can integrate PowerAuth into your project manually as a git [submodule](http://git-scm.com/docs/git-submodule). 
+If you prefer not to use CocoaPods as dependency manager, you can integrate PowerAuth into your project manually as a git [submodule](http://git-scm.com/docs/git-submodule).
 
 #### Git submodules
 
 1. Open up Terminal.app and go to your top-level project directory and add the library as a submodule:
     ```sh
     $ git submodule add https://github.com/lime-company/powerauth-mobile-sdk.git PowerAuthLib
-    $ git submodule update --init --recursive 
+    $ git submodule update --init --recursive
     ```
     First command will clone PowerAuth SDK into `PowerAuthLib` folder and second, will update all nested submodules.
-    
+
 2. Open the new `PowerAuthLib` folder, and go to `proj-xcode` sub-folder
 3. Drag the `PowerAuthLib.xcodeproj` project file into **Project Navigator** of your application's Xcode project. It should appear nested underneath your application's blue project icon.
 4. Select your application project in the Project Navigator to navigate to the target configuration window and select the extension's target under the **TARGETS** heading in the sidebar.
@@ -95,14 +100,14 @@ If you prefer not to use CocoaPods as dependency manager, you can integrate Powe
 
 We provide a limited and experimental support for [Carthage dependency manager](https://github.com/Carthage/Carthage). The current problem with Carthage is that we cannot specify which Xcode project and which Scheme has to be used for particular library build. It kind of works automatically, but the build process is extremely slow and not reliable. So, if you still want to try integrate our library with Carghate, try following tips:
 
-- Add `github "lime-company/powerauth-mobile-sdk" "feature/carthage-build"` into your `Cartfile`. We're maintaining separate branch for Carthage builds, so if it's not up to date, please let us know. We'll update that branch as soon as possible. 
-- It's recommended to force Carthage to use submodules for library code checkouts. 
-- It's recommended to update only iOS platform (if possible). So try to run something like this: `carthage update --use-submodules --platform ios` 
+- Add `github "lime-company/powerauth-mobile-sdk" "feature/carthage-build"` into your `Cartfile`. We're maintaining separate branch for Carthage builds, so if it's not up to date, please let us know. We'll update that branch as soon as possible.
+- It's recommended to force Carthage to use submodules for library code checkouts.
+- It's recommended to update only iOS platform (if possible). So try to run something like this: `carthage update --use-submodules --platform ios`
 
 
 ## Post-installation steps
 
-Following steps are recommended for all types of installations. 
+Following steps are recommended for all types of installations.
 
 ### Disabling Bitcode
 
@@ -470,8 +475,8 @@ PowerAuth SDK for iOS provides an abstraction on top of the base Touch and Face 
 
 You have to check for biometry on three levels:
 
-- **System Availability**: 
-  - If Touch ID is present on the system and if iOS version is 9+ 
+- **System Availability**:
+  - If Touch ID is present on the system and if iOS version is 9+
   - If Face ID is present on the system and if iOS version is 11+
 - **Activation Availability**: If biometry factor data are available for given activation.
 - **Application Availability**: If user decided to use Touch ID for given app. _(optional)_
@@ -743,7 +748,7 @@ func acquireToken(_ completion: @escaping (PowerAuthToken?, Error?)->Void) {
 }
 
 ```
-The complex example above is trying to hide that problematic asynchronous requesting with remembering completion blocks when the underlying HTTP request is already on the fly. Be aware that the code is still very simple PoC and for example, doesn't solve cancelation and thread safety. 
+The complex example above is trying to hide that problematic asynchronous requesting with remembering completion blocks when the underlying HTTP request is already on the fly. Be aware that the code is still very simple PoC and for example, doesn't solve cancelation and thread safety.
 
 ### Generating authorization header
 
@@ -785,12 +790,12 @@ tokenStore.removeLocalToken(withName: "MyToken")
 tokenStore.removeAllLocalTokens()
 ```
 
-Note that removing tokens locally you'll loose control about tokens stored on the server. 
+Note that removing tokens locally you'll loose control about tokens stored on the server.
 
 
 ## Apple Watch Support
 
-This part of the documentation describes how to add support for Apple Watch into your PowerAuth powered IOS application. 
+This part of the documentation describes how to add support for Apple Watch into your PowerAuth powered IOS application.
 
 ### Prepare Watch Connectivity
 
@@ -802,7 +807,7 @@ The PowerAuth SDK doesn't manage state of `WCSession` and doesn't set delegate t
 import Foundation
 import WatchConnectivity
 // PowerAuth2 framework is available since PA2-SDK ver 0.18.0
-// For 0.17.x versions, you have to add #import "PA2WCSessionManager.h" 
+// For 0.17.x versions, you have to add #import "PA2WCSessionManager.h"
 // to your bridging header to make class visible in swift
 import PowerAuth2
 
@@ -811,16 +816,16 @@ class SessionManager: NSObject, WCSessionDelegate {
     static let shared = SessionManager()
 
     private let session: WCSession? = WCSession.isSupported() ? WCSession.default : nil
-    
+
     // Returns false, when session is not available on the device.
     func activateSession() -> Bool {
         session?.delegate = self
         session?.activate()
         return session != nil
     }
-    
+
     // MARK: - WCSessionDelegate
-    
+
     func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {
         if activationState == .activated {
             // now you can use WCSession for communication, send status of session to watch, etc...
@@ -830,11 +835,11 @@ class SessionManager: NSObject, WCSessionDelegate {
     func sessionDidBecomeInactive(_ session: WCSession) {
         // session is now inactive
     }
-    
+
     func sessionDidDeactivate(_ session: WCSession) {
         // session is now deactivated
     }
-    
+
     func session(_ session: WCSession, didReceiveMessageData messageData: Data) {
         // Try to process PowerAuth messages...
         if PA2WCSessionManager.sharedInstance.processReceivedMessageData(messageData, replyHandler: nil) {
@@ -843,7 +848,7 @@ class SessionManager: NSObject, WCSessionDelegate {
         // Other SDKs, or your own messages can be handler here...
         print("SessionManager.didReceiveMessageData did not process message.")
     }
-    
+
     func session(_ session: WCSession, didReceiveMessageData messageData: Data, replyHandler: @escaping (Data) -> Void) {
         // Try to process PowerAuth messages...
         if PA2WCSessionManager.sharedInstance.processReceivedMessageData(messageData, replyHandler: replyHandler) {
@@ -853,7 +858,7 @@ class SessionManager: NSObject, WCSessionDelegate {
         print("SessionManager.didReceiveMessageData did not process message. Responding with empty data")
         replyHandler(Data())
     }
-    
+
     func session(_ session: WCSession, didReceiveUserInfo userInfo: [String : Any] = [:]) {
         // Try to process PowerAuth messages...
         if PA2WCSessionManager.sharedInstance.processReceivedUserInfo(userInfo) {
@@ -887,7 +892,7 @@ On the application's startup:
 
 Due to our internal implementation details, each `PowerAuthSDK` instance is registered to `PA2WCSessionManager` for incoming message processing. The registration is done in object's designated init method and the de-registration is automatic, after the SDK object is destroyed. This technique works great, but depends on existence of right object at the right time.
 
-So, once you activate `WCSession`, your `WCSessionDelegate` is going to get messages (on the background thread), received from the counterpart watch device. The reason why we're highlighting importance of right activation sequence is fact, that your watchOS application can wake up its iOS counterpart, so it's highly possible, that some messages will be available right at the application's startup. If you don't follow our rules and you'll not prepare your `PowerAuthSDK` instances before the `WCSession` is activated, then a couple of messages may be lost. 
+So, once you activate `WCSession`, your `WCSessionDelegate` is going to get messages (on the background thread), received from the counterpart watch device. The reason why we're highlighting importance of right activation sequence is fact, that your watchOS application can wake up its iOS counterpart, so it's highly possible, that some messages will be available right at the application's startup. If you don't follow our rules and you'll not prepare your `PowerAuthSDK` instances before the `WCSession` is activated, then a couple of messages may be lost.
 
 Fortunately, the situation on watchOS side is much easier, because all incoming messages are processed in one special service class, which is always available.
 
@@ -1073,7 +1078,7 @@ Sometimes, you may need to develop or test you application against a service tha
 PA2ClientConfiguration.sharedInstance().sslValidationStrategy = PA2ClientSslNoValidationStrategy()
 ```
 
-*Note that since SDK version `0.18.0`, changing `PA2ClientConfiguration` no longer affects networking for previously instantiated `PowerAuthSDK` objects.* 
+*Note that since SDK version `0.18.0`, changing `PA2ClientConfiguration` no longer affects networking for previously instantiated `PowerAuthSDK` objects.*
 
 ## Additional Features
 
@@ -1112,7 +1117,7 @@ Of course, you may apply any additional measures for the password validity and s
 
 It is sometimes useful to switch PowerAuth SDK to a DEBUG build configuration, to get more logs from the library:
 
-- **CocoaPods:** a majority of the SDK is distributed as source codes, so it will match your application's build configuration. Only a low level C++ codes and several wrapper classes on top of those are precompiled into static library. 
+- **CocoaPods:** a majority of the SDK is distributed as source codes, so it will match your application's build configuration. Only a low level C++ codes and several wrapper classes on top of those are precompiled into static library.
 - **Manual installation:** Xcode is matching build configuration across all nested projects, so you usually don't need to care about the configuration switching.
 
 The DEBUG build is usually helpful during the application development, but on other side, it's highly unwanted in production applications. For this purpose, the `PA2System.isInDebug()` method provides an information, whether the PowerAuth library was compiled in DEBUG configuration. It is a good practice to check this flag and crash the process when the production application is linked against the DEBUG PowerAuth:

@@ -1,3 +1,8 @@
+---
+layout: page
+title: PowerAuth Mobile SDK for iOS Extensions
+---
+
 ## Table of Contents
 
 - [Installation](#installation)
@@ -71,7 +76,7 @@ $ pod install
 
 ### Manual
 
-If you prefer not to use CocoaPods as dependency manager, you can integrate Extensions SDK into your project manually as a git [submodule](http://git-scm.com/docs/git-submodule). 
+If you prefer not to use CocoaPods as dependency manager, you can integrate Extensions SDK into your project manually as a git [submodule](http://git-scm.com/docs/git-submodule).
 
 #### Git submodules
 
@@ -80,10 +85,10 @@ The integration process is quite similar to integration of our IOS library:
 1. Open up Terminal.app and go to your top-level project directory and add the library as a submodule:
     ```sh
     $ git submodule add https://github.com/lime-company/powerauth-mobile-sdk.git PowerAuthLib
-    $ git submodule update --init --recursive 
+    $ git submodule update --init --recursive
     ```
     First command will clone PowerAuth SDK into `PowerAuthLib` folder and second, will update all nested submodules. We're expecting that you already did this when you integrated PowerAuth into your application.
-    
+
 2. Open the new `PowerAuthLib` folder, and go to `proj-xcode` sub-folder
 3. Drag the `PowerAuthExtensionSdk.xcodeproj` project file into **Project Navigator** of your application's Xcode project. It should appear nested underneath your application's blue project icon.
 4. Select your application project in the Project Navigator to navigate to the target configuration window and select the extension's target under the **TARGETS** heading in the sidebar.
@@ -94,10 +99,10 @@ The integration process is quite similar to integration of our IOS library:
 
 ## Configuration
 
-The Extensions SDK shares several source codes and configuration principles with main iOS SDK. So, you can prepare the same set of constants as you're already using in your IOS application. The SDK provides just a limited functionality for app extension (for example, you cannot create an activation or calculate a full PowerAuth signature from an extension) and to do that it requires access to an activation data, created in the main application. 
+The Extensions SDK shares several source codes and configuration principles with main iOS SDK. So, you can prepare the same set of constants as you're already using in your IOS application. The SDK provides just a limited functionality for app extension (for example, you cannot create an activation or calculate a full PowerAuth signature from an extension) and to do that it requires access to an activation data, created in the main application.
 
 ### Prepare data sharing
- 
+
 The App Extension normally doesn't have an access to data created by the main application, so the first step is to setup a data sharing for your project.
 
 #### Keychain sharing
@@ -105,7 +110,7 @@ The App Extension normally doesn't have an access to data created by the main ap
 iOS SDK is storing its most sensitive data into the iOS keychain, so you need to configure the keychain sharing first. If you're not familiar with keychain sharing, then don't worry about that, the keychain is shared only between the vendor's applications. So the sensitive information is not exposed to 3rd party applications.
 
 1. Select your application project in the **Project Navigator** to navigate to the target configuration window and select the applications's target under the **TARGETS** heading in the sidebar.
-2. Now select **Capabilities** tab and expand **Keychain Sharing** section. 
+2. Now select **Capabilities** tab and expand **Keychain Sharing** section.
 3. Turn "ON" **Keychain Sharing** and Xcode will predefine first **Keychain Group** to your application's bundle name. Let's call this value as `KEYCHAIN_GROUP_NAME`
 
 *Note that the predefined group is usually beneficial, because iOS is by default using that group for storing all keychain entries created in the application. So, If your application is already using PowerAuth and you're going to just add a support for extension, then this is the most simple way to setup a keychain sharing.*
@@ -113,25 +118,25 @@ iOS SDK is storing its most sensitive data into the iOS keychain, so you need to
 Now you have to do a similar setup for your application's extension:
 
 4. Select your application project in the **Project Navigator** to navigate to the target configuration window and select the extensions's target under the **TARGETS** heading in the sidebar.
-5. Select **Capabilities** tab and expand **Keychain Sharing** section. 
+5. Select **Capabilities** tab and expand **Keychain Sharing** section.
 6. Turn "ON" **Keychain Sharing** and set the same `KEYCHAIN_GROUP_NAME` as you did for the application's target.
 7. (optional) Repeat steps 4 to 6 for all other extensions which suppose to use Extensions SDK.
 
-Now you need to know your **Team ID** (the unique identifier assigned to your team by Apple). Unfortunately, the identifier is not simply visible in Xcode, sou you'll have to log in into the Apple's [development portal](http://developer.apple.com) and look for that identifier in your membership details page. 
- 
+Now you need to know your **Team ID** (the unique identifier assigned to your team by Apple). Unfortunately, the identifier is not simply visible in Xcode, sou you'll have to log in into the Apple's [development portal](http://developer.apple.com) and look for that identifier in your membership details page.
+
 If you know the Team ID, then the final `KEYCHAIN_GROUP_IDENTIFIER` constant is composed as `TEAM_ID.KEYCHAIN_GROUP_NAME`. So, it should look like: `KTT00000MR.com.powerauth.demo.App`.
 
 #### App groups
 
-The PowerAuth SDK for iOS is using one boolean flag stored in the `UserDefaults` facility, to determine whether the application has been reinstalled. Unfortunately, `UserDefaults.standard` created by the application cannot be shared with the app extension, so you have to create a new application group to share that data. 
+The PowerAuth SDK for iOS is using one boolean flag stored in the `UserDefaults` facility, to determine whether the application has been reinstalled. Unfortunately, `UserDefaults.standard` created by the application cannot be shared with the app extension, so you have to create a new application group to share that data.
 
 1. Select your application project in the **Project Navigator** to navigate to the target configuration window and select the applications's target under the **TARGETS** heading in the sidebar.
-2. Now select **Capabilities** tab and expand **App Groups** section. 
+2. Now select **Capabilities** tab and expand **App Groups** section.
 3. Turn "ON" **App Groups** and add group with desired identifier and turn this particular group ON (e.g. make sure that checkmark close to group's name is selected). Let's call this value as `APP_GROUP_IDENTIFIER`.
 4. Now switch to application's extension target, select **Capabilities** tab and also expand **App Groups** section.
-5. Turn "ON" **App Groups** for extension and add app group with the same name as you did in step 3. 
+5. Turn "ON" **App Groups** for extension and add app group with the same name as you did in step 3.
 
-You can optionally check a troubleshooting section if you need to [migrate the keychain initialization flag](#userdefaults-migration) from standard user defaults to a shared one. 
+You can optionally check a troubleshooting section if you need to [migrate the keychain initialization flag](#userdefaults-migration) from standard user defaults to a shared one.
 
 *Note that all previous steps are optional, but are highly recommended. If the keychain is properly shared, then the Extension SDK can determine the status of the PowerAuth activation just from the content of keychain data. But still this has a drawback, because the keychain data persists between the application's reinstallations. As you can see, in couple of rare usage scenarios the extension may get an inaccurate information about the activation.*
 
@@ -157,17 +162,17 @@ class TodayViewController: UIViewController, NCWidgetProviding {
         config.masterServerPublicKey = "MTIzNDU2Nz...jc4OTAxMg=="
         // URL is optional, current version of Extensions SDK doesn't perform own networking.
         config.baseEndpointUrl = "https://localhost:8080/demo-server"
-        
+
         let keychainConfig = PA2KeychainConfiguration.sharedInstance()
         keychainConfig.keychainAttribute_AccessGroup = "KEYCHAIN_GROUP_IDENTIFIER"
         keychainConfig.keychainAttribute_UserDefaultsSuiteName = "APP_GROUP_IDENTIFIER"
- 
+
         return PowerAuthExtensionSDK(configuration: config, keychainConfiguration: keychainConfig)!
     }
 
     ... the rest of the controller's code ...
 }
-``` 
+```
 
 **IMPORTANT**: The configuration used above must match configuration used in the application otherwise your extension will never get a proper activation status.
 
@@ -176,7 +181,7 @@ The Extensions SDK doesn't provide a shared instance for `PowerAuthExtensionSDK`
 
 ## Getting Device Activation Status
 
-Unlike the iOS SDK, the Extension SDK provides only a limited information about activation status. You can actually check only whether there's locally stored activation or not: 
+Unlike the iOS SDK, the Extension SDK provides only a limited information about activation status. You can actually check only whether there's locally stored activation or not:
 
 ```swift
 if this.powerAuthExt.hasValidActivation() {
@@ -187,7 +192,7 @@ if this.powerAuthExt.hasValidActivation() {
 
 ## Token Based Authentication
 
-WARNING: Before you start using access tokens, please visit our [wiki page for powerauth-crypto](https://github.com/lime-company/powerauth-crypto/wiki) for more information about this feature. You can also check documentation about tokens available in [[PowerAuth SDK for iOS|PowerAuth-SDK-for-iOS#token-based-authentication]] 
+WARNING: Before you start using access tokens, please visit our [wiki page for powerauth-crypto](https://github.com/lime-company/powerauth-crypto/wiki) for more information about this feature. You can also check documentation about tokens available in [[PowerAuth SDK for iOS|PowerAuth-SDK-for-iOS#token-based-authentication]]
 
 
 ### Getting token
@@ -281,7 +286,7 @@ duplicate symbol _OBJC_IVAR_$_PA2PrivateTokenData._name in:
     .../Pods/PowerAuth2/Library/libPowerAuth2.a(PA2PrivateTokenData.o)
     .../Pods/PowerAuth2ForExtensions/Build/PowerAuth2ForExtensions.framework/PowerAuth2ForExtensions(PA2PrivateTokenData.o)
 ...etc
-``` 
+```
 
 You can manually break that unwanted dependency by adding post-install hook into your `Podfile`:
 

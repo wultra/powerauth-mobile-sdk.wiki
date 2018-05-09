@@ -1,3 +1,8 @@
+---
+layout: page
+title: PowerAuth Mobile SDK for Android
+---
+
 ## Table of Contents
 
 - [SDK Installation](#installation)
@@ -677,7 +682,7 @@ The tokens are simple, locally cached objects, producing timestamp-based authori
 - It needs PowerAuth signature for its creation (e.g. you need to provide `PowerAuthAuthentication` object)
 - It has unique identifier on the server. This identifier is not exposed to the public API, but you can reveal that value in the debugger.
 - It has symbolic name (e.g. "MyToken") defined by the application programmer to identify already created tokens.
-- It can generate timestamp based authorization HTTP headers. 
+- It can generate timestamp based authorization HTTP headers.
 - Can be used concurrently. Token's private data doesn't change in time.
 - The token is associated with the `PowerAuthSDK` instance. So, you can use the same symbolic name in multiple SDK instances and each created token will be unique.
 - Tokens are persisted in the `PA2Keychain` service and cached in the memory.
