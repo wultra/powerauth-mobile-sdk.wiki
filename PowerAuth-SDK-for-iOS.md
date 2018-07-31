@@ -227,7 +227,7 @@ Note that by using weak identity attributes to create an activation, the resulti
 
 ### Committing Activation Data
 
-After you create an activation using one of the methods mentioned above, you need to commit the activaion - to use provided user credentials to store the activation data on the device. Use following code to do this.
+After you create an activation using one of the methods mentioned above, you need to commit the activation - to use provided user credentials to store the activation data on the device. Use following code to do this.
 
 ```swift
 do {
@@ -430,7 +430,7 @@ PowerAuthSDK.sharedInstance().changePassword(from: "oldPassword", to: "newPasswo
 
 This method calls `/pa/vault/unlock` under the hood with a 2FA signature with provided original password to verify the password correctness.
 
-However, using this method does not usually fit to the typical UI workflow of a password change. The method may be used in cases where old password and new password are on a signle screen, and therefore are both available at the same time. In most mobile apps, however, user first visits a screen to enter an old password and then (if the password is OK), the user proceeds to the two-screen flow of a new password setup (select password, confirm password). In other words, the workflow works like this:
+However, using this method does not usually fit to the typical UI workflow of a password change. The method may be used in cases where old password and new password are on a single screen, and therefore are both available at the same time. In most mobile apps, however, user first visits a screen to enter an old password and then (if the password is OK), the user proceeds to the two-screen flow of a new password setup (select password, confirm password). In other words, the workflow works like this:
 
 1. Show a screen to enter old password.
 2. Check old password using your custom code and custom endpoint, for example `/signature/validate`.
