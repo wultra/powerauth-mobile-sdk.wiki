@@ -431,12 +431,12 @@ String oldPassword = "1234";
 powerAuthSDK.validatePasswordCorrect(context, oldPassword, new IValidatePasswordListener() {
     @Override
     public void onPasswordValid() {
-        // Password is valid
+        // Proceed to the new password setup
     }
 
     @Override
     public void onPasswordValidationFailed(Throwable t) {
-        // Password is not valid, check "t" for details
+        // Retry entering an old password
     }
 });
 
