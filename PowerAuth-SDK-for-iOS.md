@@ -486,7 +486,7 @@ PowerAuth SDK for iOS provides code for first two of these checks.
 To check if you can use biometry on the system, use following code from `PA2Keychain` class:
 
 ```swift
-// Is biometry available and iOS version 9+?
+// Is biometry available and is enrolled on the system?
 let canUseBiometry = PA2Keychain.canUseBiometricAuthentication
 
 // Or alternative, to get supported biometry type
@@ -494,7 +494,22 @@ let supportedBiometry = PA2Keychain.supportedBiometricAuthentication
 switch supportedBiometry {
     case .touchID: print("You can use Touch ID")
     case .faceID: print("You can use Face ID")
-    case .none: print("Biometry is not supported")
+    case .none: print("Biometry is not supported or not enrolled")
+}
+
+// Or more complex, with full information about type and current status
+let biometryInfo = PA2Keychain.biometricAuthenticationInfo
+switch biometryInfo.biometryType {
+    case .touchID: print("Touch ID is available on device.")
+    case .faceID: print("Face ID is available on device.")
+    case .none: print("Biometry is not supported.")
+}
+switch biometryInfo.currentStatus {
+    case .notSupported: print("Biometry is not supported.")
+    case .notAvailable: print("Biometry is not available at this moment.")
+    case .notEnrolled: print("Biometry is supported, but not enrolled.")
+    case .lockout: print("Biometry is supported, but it has been locked out.")
+    case .available: print("Biometry is available right now.")
 }
 ```
 
@@ -1097,7 +1112,7 @@ In case you would like to rely on a slightly more secure inline C code, use this
 
 ```swift
 // Check if the device is jailbroken using best effort attempt
-let isJailborken = pa_isJailbroken()
+let isJailbroken = pa_isJailbroken()
 ```
 
 ### Password Strength Indicator
