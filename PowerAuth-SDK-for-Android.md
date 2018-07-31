@@ -190,7 +190,7 @@ powerAuthSDK.commitActivation(context, fragmentManager, "Enable Fingerprint Auth
 
     @Override
     public void onFingerprintDialogSuccess() {
-        // success, activation has been commited
+        // success, activation has been committed
     }
 });
 ```
@@ -205,7 +205,7 @@ authentication.useBiometry = encryptedBiometryKey;
 
 int result =  powerAuthSDK.commitActivationWithAuthentication(context, authentication);
 if (result != PowerAuthErrorCodes.PA2Succeed) {
-    // happens only in case SDK was not configured or activation is not in state to be commited
+    // happens only in case SDK was not configured or activation is not in state to be committed
 }
 ```
 
@@ -417,8 +417,8 @@ This method calls `/pa/vault/unlock` under the hood with a 2FA signature with pr
 However, using this method does not usually fit to the typical UI workflow of a password change. The method may be used in cases where old password and new password are on a single screen, and therefore are both available at the same time. In most mobile apps, however, user first visits a screen to enter an old password and then (if the password is OK), the user proceeds to the two-screen flow of a new password setup (select password, confirm password). In other words, the workflow works like this:
 
 1. Show a screen to enter old password.
-2. Check old password using your custom code and custom endpoint, for example `/signature/validate`.
-3. If the signature is OK, let user chose and confirm a new password.
+2. Check old password on the server.
+3. If the old password is OK, then let user chose and confirm a new one.
 4. Change the password by "recrypting" the activation data.
 
 For this purpose, you can use following code:
@@ -427,20 +427,16 @@ For this purpose, you can use following code:
 // Ask for old password
 String oldPassword = "1234";
 
-// YOUR CUSTOM CODE TO VALIDATE SIGNATURE
-PowerAuthAuthentication authentication = new PowerAuthAuthentication();
-authentication.usePossession = true;
-authentication.usePassword = "1234";
-authentication.useBiometry = null;
-this.httpClient.validateSignature(authentication, "/custom/signature/validate", new ICustomListener() {
+// Validate password on the server
+powerAuthSDK.validatePasswordCorrect(context, oldPassword, new IValidatePasswordListener() {
     @Override
-    public void onSucceed() {
-        // Proceed to the new password setup
+    public void onPasswordValid() {
+        // Password is valid
     }
 
     @Override
-    public void onFailed(Throwable t) {
-        // Retry entering an old password
+    public void onPasswordValidationFailed(Throwable t) {
+        // Password is not valid, check "t" for details
     }
 });
 

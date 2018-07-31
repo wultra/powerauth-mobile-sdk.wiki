@@ -185,7 +185,7 @@ let activationCode = "12345-67890-12345-67890" // let user type or QR-scan this 
 // Create a new activation with given device name and activation code
 PowerAuthSDK.sharedInstance().createActivation(withName: deviceName, activationCode: activationCode) { (fingerprint, error) in
 
-    if (error == nil) {
+    if error == nil {
         // No error occurred, proceed to credentials entry (PIN prompt, Enable Touch ID switch, ...) and commit
         // The 'fingerprint' value represents the device public key - it may be used as visual confirmation
     } else {
@@ -214,7 +214,7 @@ let credentials = [
 let url = URL(string: "https://localhost:8080/demo-server/session/login")
 
 PowerAuthSDK.sharedInstance().createActivation(withName: deviceName, identityAttributes: credentials, url: url!) { (fingerprint, error) in
-    if (error == nil) {
+    if error == nil {
         // No error occurred, proceed to credentials entry (PIN prompt, Enable Touch ID switch, ...) and commit
         // The 'fingerprint' value represents the device public key - it may be used as visual confirmation
     } else {
@@ -258,13 +258,13 @@ To obtain a detailed activation status information, use following code:
 
 ```swift
 // Check if there is some activation on the device
-if (PowerAuthSDK.sharedInstance().hasValidActivation()) {
+if PowerAuthSDK.sharedInstance().hasValidActivation() {
 
     // If there is an activation on the device, check the status with server
     PowerAuthSDK.sharedInstance().fetchActivationStatus() { (status, customObject, error) in
 
         // If no error occurred, process the status
-        if (error == nil) {
+        if error == nil {
 
             // Activation state: .created, .otp_Used, .blocked, .removed
             let state: PA2ActivationState = status.state
@@ -367,7 +367,7 @@ auth.useBiometry   = false
 
 // Unlock the secure vault, fetch the private key and perform data signing
 PowerAuthSDK.sharedInstance().signData(withDevicePrivateKey: auth, data: data) { (signature, error) in
-    if (error == nil) {
+    if error == nil {
         // Send data and signature to the server
     } else {
         // Authentication or network error
@@ -420,7 +420,7 @@ The safe, but typically slower way is to use following code:
 ```swift
 // Change password from "oldPassword" to "newPassword".
 PowerAuthSDK.sharedInstance().changePassword(from: "oldPassword", to: "newPassword") { (error) in
-    if (error == nil) {
+    if error == nil {
         // Password was changed
     } else {
         // Error occurred
@@ -433,8 +433,8 @@ This method calls `/pa/vault/unlock` under the hood with a 2FA signature with pr
 However, using this method does not usually fit to the typical UI workflow of a password change. The method may be used in cases where old password and new password are on a single screen, and therefore are both available at the same time. In most mobile apps, however, user first visits a screen to enter an old password and then (if the password is OK), the user proceeds to the two-screen flow of a new password setup (select password, confirm password). In other words, the workflow works like this:
 
 1. Show a screen to enter old password.
-2. Check old password using your custom code and custom endpoint, for example `/signature/validate`.
-3. If the signature is OK, let user chose and confirm a new password.
+2. Check old password on the server.
+3. If the old password is OK, then let user chose and confirm a new one.
 4. Change the password by "recrypting" the activation data.
 
 For this purpose, you can use following code:
@@ -443,13 +443,9 @@ For this purpose, you can use following code:
 // Ask for old password
 let oldPassword = "1234"
 
-// YOUR CUSTOM CODE TO VALIDATE SIGNATURE
-let auth = PowerAuthAuthentication()
-auth.usePossession = true
-auth.usePassword   = oldPassword
-auth.useBiometry   = false
-self.httpClient.validateSignature(auth, "/custom/validate/signature") { (error) in
-    if (error == nil) {
+// Validate password on the server
+PowerAuthSDK.sharedInstance().validatePasswordCorrect(oldPassword) { (error) in
+    if error == nil {
         // Proceed to the new password setup
     } else {
         // Retry entering an old password
@@ -531,7 +527,7 @@ Use following code to enable biometric authentication:
 ```swift
 // Establish biometric data using provided password
 PowerAuthSDK.sharedInstance().addBiometryFactor("1234") { (error) in
-    if (error == nil) {
+    if error == nil {
         // Everything went OK, Touch ID is ready to be used
     } else {
         // Error occurred, report it to user
@@ -573,7 +569,7 @@ The code for this activation removal method is as follows:
 // User must be logged in at this moment, so that session can find
 // associated activation ID
 self.httpClient.post(null, "/custom/activation/remove") { (error) in
-    if (error == nil) {
+    if error == nil {
         PowerAuthSDK.sharedInstance().removeActivationLocal()
     } else {
         // Report error
@@ -597,7 +593,7 @@ auth.useBiometry   = false
 
 // Remove activation using provided authentication object
 PowerAuthSDK.sharedInstance().removeActivation(with: auth) { (error) in
-    if (error == nil) {
+    if error == nil {
         // OK, activation was removed
     } else {
         // Report error to user
@@ -636,7 +632,7 @@ do {
         self.httpClient.post(encryptedRequestData, "/custom/api/encrypted") { (httpResponse, error) in
 
             // Check if the communication with server succeed
-            if (error == nil) {
+            if error == nil {
                 do {
 
                     // Decrypt response and obtain original response data
@@ -688,7 +684,7 @@ let index = UInt64(1000)
 
 // Fetch encryption key with given index
 PowerAuthSDK.sharedInstance().fetchEncryptionKey(auth, index: index) { (encryptionKey, error) in
-    if (error == nil) {
+    if error == nil {
         // ... use encryption key to encrypt or decrypt data
     } else {
         // Report error
@@ -1022,14 +1018,14 @@ _Note: The original Objective-C code uses method with `BOOL` return type that pa
 Errors that are caused by PowerAuth SDK for iOS use `PA2ErrorDomain` and one of the codes listed in `PA2ErrorConstants.h` file. Use these values to determine the type of an error. In principle, all errors should be in principle handled in a very similar manner. Use this code snippet for an inspiration:
 
 ```swift
-if (error == nil) {
+if error == nil {
     // No error happened
 } else {
     // Handle the error
     if let error = error as? NSError {
 
         // Is this a PowerAuth SDK for iOS error?
-        if (error.domain == PA2ErrorDomain) {
+        if error.domain == PA2ErrorDomain {
 
             // If yes, handle the error based on the error code
             switch (error.code) {
