@@ -42,7 +42,7 @@ From now on, you can use `PowerAuthSDK` class in your project.
 To use development version, you need to install it in your local Maven repository and make this repository available to your Gradle script.
 
 ```sh
-$ git clone --recurse-submodules https://github.com/lime-company/powerauth-mobile-sdk.git
+$ git clone --recurse-submodules https://github.com/wultra/powerauth-mobile-sdk.git
 $ cd powerauth-mobile-sdk/proj-android
 $ sh build-publish-local.sh
 ```
@@ -60,7 +60,7 @@ repositories {
 You also need to install base Java modules in your maven repository:
 
 ```sh
-$ git clone --recurse-submodules https://github.com/lime-company/powerauth-restful-integration.git
+$ git clone --recurse-submodules https://github.com/wultra/powerauth-restful-integration.git
 $ cd powerauth-restful-integration
 $ mvn clean install -DskipTests=true
 ```
@@ -75,7 +75,7 @@ In order to be able to configure your `PowerAuthSDK` instance, you need followin
 
 Also, you need to specify your instance ID (by default, this can be for example an app package name). This is because one application may use more than one custom instances of `PowerAuthSDK` and identifier is the way to distinguish these instances while working with Keychain data.
 
-Finally, you need to know the location of your [PowerAuth 2.0 Standard RESTful API](https://github.com/lime-company/powerauth-crypto/wiki/Standard-RESTful-API) endpoints. Tha path should contain everything that goes before the `/pa/**` prefix of the API endpoints.
+Finally, you need to know the location of your [PowerAuth 2.0 Standard RESTful API](https://github.com/wultra/powerauth-crypto/wiki/Standard-RESTful-API) endpoints. Tha path should contain everything that goes before the `/pa/**` prefix of the API endpoints.
 
 To sum it up, in order to configure `PowerAuthSDK` default instance, add following code to your application main activity `onCreate()` method:
 
@@ -678,7 +678,7 @@ powerAuthSDK.fetchEncryptionKey(context, authentication, index, new IFetchEncryp
 
 ## Token Based Authentication
 
-WARNING: Before you start using access tokens, please visit our [wiki page for powerauth-crypto](https://github.com/lime-company/powerauth-crypto/wiki/MAC-Token-Based-Authentication) for more information about this feature.
+WARNING: Before you start using access tokens, please visit our [wiki page for powerauth-crypto](https://github.com/wultra/powerauth-crypto/wiki/MAC-Token-Based-Authentication) for more information about this feature.
 
 The tokens are simple, locally cached objects, producing timestamp-based authorization headers. Be aware that tokens are NOT a replacement for general PowerAuth signatures, but are helpful in situations, when the signatures are too heavy or too complicated for implementation. Each token has following properties:
 

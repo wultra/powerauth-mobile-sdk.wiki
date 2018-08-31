@@ -85,7 +85,7 @@ If you prefer not to use CocoaPods as dependency manager, you can integrate Powe
 
 1. Open up Terminal.app and go to your top-level project directory and add the library as a submodule:
     ```sh
-    $ git submodule add https://github.com/lime-company/powerauth-mobile-sdk.git PowerAuthLib
+    $ git submodule add https://github.com/wultra/powerauth-mobile-sdk.git PowerAuthLib
     $ git submodule update --init --recursive
     ```
     First command will clone PowerAuth SDK into `PowerAuthLib` folder and second, will update all nested submodules.
@@ -100,7 +100,7 @@ If you prefer not to use CocoaPods as dependency manager, you can integrate Powe
 
 We provide a limited and experimental support for [Carthage dependency manager](https://github.com/Carthage/Carthage). The current problem with Carthage is that we cannot specify which Xcode project and which Scheme has to be used for particular library build. It kind of works automatically, but the build process is extremely slow and not reliable. So, if you still want to try integrate our library with Carghate, try following tips:
 
-- Add `github "lime-company/powerauth-mobile-sdk" "feature/carthage-build"` into your `Cartfile`. We're maintaining separate branch for Carthage builds, so if it's not up to date, please let us know. We'll update that branch as soon as possible.
+- Add `github "wultra/powerauth-mobile-sdk" "feature/carthage-build"` into your `Cartfile`. We're maintaining separate branch for Carthage builds, so if it's not up to date, please let us know. We'll update that branch as soon as possible.
 - It's recommended to force Carthage to use submodules for library code checkouts.
 - It's recommended to update only iOS platform (if possible). So try to run something like this: `carthage update --use-submodules --platform ios`
 
@@ -115,7 +115,7 @@ When the `Enable Bitcode` option is set to `YES`, your application is build to L
 
 To disable Bitcode, go to your project `Build Settings`, search for `Enable Bitcode` option and set value to `NO`.
 
-![Disable Bitcode in Xcode](https://github.com/lime-company/powerauth-mobile-sdk/wiki/images/ios_manual_04_bitcode.png)
+![Disable Bitcode in Xcode](https://github.com/wultra/powerauth-mobile-sdk/wiki/images/ios_manual_04_bitcode.png)
 
 ### Include PowerAuth SDK in your sources
 
@@ -143,7 +143,7 @@ In order to be able to configure your `PowerAuthSDK` instance, you need followin
 
 Also, you need to specify your instance ID (by default, this can be for example an app bundle ID). This is because one application may use more than one custom instances of `PowerAuthSDK` and identifier is the way to distinguish these instances while working with Keychain data.
 
-Finally, you need to know the location of your [PowerAuth 2.0 Standard RESTful API](https://github.com/lime-company/powerauth-crypto/wiki/Standard-RESTful-API) endpoints. Tha path should contain everything that goes before the `/pa/**` prefix of the API endpoints.
+Finally, you need to know the location of your [PowerAuth 2.0 Standard RESTful API](https://github.com/wultra/powerauth-crypto/wiki/Standard-RESTful-API) endpoints. Tha path should contain everything that goes before the `/pa/**` prefix of the API endpoints.
 
 To sum it up, in order to configure `PowerAuthSDK` default instance, add following code to your application delegate:
 
@@ -694,7 +694,7 @@ PowerAuthSDK.sharedInstance().fetchEncryptionKey(auth, index: index) { (encrypti
 
 ## Token Based Authentication
 
-WARNING: Before you start using access tokens, please visit our [wiki page for powerauth-crypto](https://github.com/lime-company/powerauth-crypto/wiki/MAC-Token-Based-Authentication) for more information about this feature.
+WARNING: Before you start using access tokens, please visit our [wiki page for powerauth-crypto](https://github.com/wultra/powerauth-crypto/wiki/MAC-Token-Based-Authentication) for more information about this feature.
 
 The tokens are simple, locally cached objects, producing timestamp-based authorization headers. Be aware that tokens are NOT a replacement for general PowerAuth signatures, but are helpful in situations, when the signatures are too heavy or too complicated for implementation. Each token has following properties:
 
