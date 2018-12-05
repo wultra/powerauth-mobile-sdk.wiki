@@ -817,9 +817,6 @@ The PowerAuth SDK doesn't manage state of `WCSession` and doesn't set delegate t
 ```swift
 import Foundation
 import WatchConnectivity
-// PowerAuth2 framework is available since PA2-SDK ver 0.18.0
-// For 0.17.x versions, you have to add #import "PA2WCSessionManager.h"
-// to your bridging header to make class visible in swift
 import PowerAuth2
 
 class SessionManager: NSObject, WCSessionDelegate {
