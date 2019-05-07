@@ -3,6 +3,12 @@ layout: page
 title: PowerAuth Mobile SDK for Apple Watch
 ---
 
+***
+**PowerAuth Mobile SDK documentation has been moved to: https://developers.wultra.com/docs/develop/powerauth-mobile-sdk/**
+
+**Please use the new developer portal to access documentation.**
+***
+
 ## Table of Contents
 
 - [Installation](#installation)
