@@ -1,4 +1,4 @@
-Last changed: 2026-10-07
+> Last changed: 2026-10-07
 
 This matrix covers Wultra mobile-library catalog entries that declare or document a direct, optional, or transitive dependency on PowerAuth Mobile SDK. It includes stable releases published in the previous two years and selected beta releases, which are labeled explicitly. Each SDK name links to its repository; release entries link to public release tags, and evidence links to the dependency manifests or documentation used.
 
