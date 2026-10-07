@@ -6,7 +6,7 @@ This matrix covers Wultra mobile-library catalog entries that declare or documen
 
 | Release<img width=450 height=0> | Required PowerAuth Mobile SDK<img width=450 height=0> | Evidence<img width=2000 height=0> |
 |---|---|---|
-| [2.5.x](https://github.com/wultra/react-native-powerauth-mobile-sdk/tree/2.5.3) | Android [1.7.10](https://github.com/wultra/powerauth-mobile-sdk/tree/1.7.10); Apple [1.7.9](https://github.com/wultra/powerauth-mobile-sdk/tree/1.7.9) or later in 1.7.x | [Android Gradle](https://github.com/wultra/react-native-powerauth-mobile-sdk/blob/2.5.3/android/build.gradle), [Apple podspec](https://github.com/wultra/react-native-powerauth-mobile-sdk/blob/2.5.3/react-native-powerauth-mobile-sdk.podspec) |
+| [2.5.x](https://github.com/wultra/react-native-powerauth-mobile-sdk/tree/2.5.4) | Android [1.7.10](https://github.com/wultra/powerauth-mobile-sdk/tree/1.7.10); Apple [1.7.9](https://github.com/wultra/powerauth-mobile-sdk/tree/1.7.9) or later in 1.7.x | [Android Gradle](https://github.com/wultra/react-native-powerauth-mobile-sdk/blob/2.5.4/android/build.gradle), [Apple podspec](https://github.com/wultra/react-native-powerauth-mobile-sdk/blob/2.5.4/react-native-powerauth-mobile-sdk.podspec) |
 | [3.0.x](https://github.com/wultra/react-native-powerauth-mobile-sdk/tree/3.0.0) (3.0.0) | Android [1.7.10](https://github.com/wultra/powerauth-mobile-sdk/tree/1.7.10); Apple [1.7.10](https://github.com/wultra/powerauth-mobile-sdk/tree/1.7.10) or later in 1.7.x | [Android Gradle](https://github.com/wultra/react-native-powerauth-mobile-sdk/blob/3.0.0/android/build.gradle), [Apple podspec](https://github.com/wultra/react-native-powerauth-mobile-sdk/blob/3.0.0/react-native-powerauth-mobile-sdk.podspec) |
 | [3.0.x](https://github.com/wultra/react-native-powerauth-mobile-sdk/tree/3.0.1) (3.0.1) – [3.2.x](https://github.com/wultra/react-native-powerauth-mobile-sdk/tree/3.2.0) | Android [1.7.12](https://github.com/wultra/powerauth-mobile-sdk/tree/1.7.12); Apple [1.7.12](https://github.com/wultra/powerauth-mobile-sdk/tree/1.7.12) or later in 1.7.x | [Android Gradle](https://github.com/wultra/react-native-powerauth-mobile-sdk/blob/3.0.1/android/build.gradle), [Apple podspec](https://github.com/wultra/react-native-powerauth-mobile-sdk/blob/3.0.1/react-native-powerauth-mobile-sdk.podspec) |
 | [4.0.x](https://github.com/wultra/react-native-powerauth-mobile-sdk/tree/4.0.0) – [4.1.x](https://github.com/wultra/react-native-powerauth-mobile-sdk/tree/4.1.0) (through 4.1.0) | [1.9.4](https://github.com/wultra/powerauth-mobile-sdk/tree/1.9.4) | [Android Gradle](https://github.com/wultra/react-native-powerauth-mobile-sdk/blob/4.1.0/android/build.gradle), [Apple podspec](https://github.com/wultra/react-native-powerauth-mobile-sdk/blob/4.1.0/react-native-powerauth-mobile-sdk.podspec) |
@@ -69,12 +69,13 @@ PowerAuth is optional: the basic artifact can be used without it. The published 
 
 ## [Activation Spawn SDK for Apple](https://github.com/wultra/activation-spawn-apple)
 
-PowerAuth is part of the Full integration; the Basic subspec does not depend on it.
+PowerAuth is part of the Full integration; the Basic subspec does not depend on it. Both variants depend on [Device Fingerprint for Apple 2.0.0](https://github.com/wultra/device-fingerprint-apple-release/tree/2.0.0); Device Fingerprint 2.0.0 requires iOS 15, tvOS 15, watchOS 9, and macOS 12, while Activation Spawn itself targets iOS 15. The Full integration also depends on [PowerAuth Networking for Apple](https://github.com/wultra/networking-apple) starting at 2.0.0.
 
 | Release<img width=450 height=0> | Required PowerAuth Mobile SDK<img width=450 height=0> | Evidence<img width=2000 height=0> |
 |---|---|---|
-| [3.2.x](https://github.com/wultra/activation-spawn-apple-release/tree/3.2.0) – [3.2.x](https://github.com/wultra/activation-spawn-apple-release/tree/3.2.1) | [1.9.0](https://github.com/wultra/powerauth-mobile-sdk/tree/1.9.0) or later in 1.9.x | [Package.swift](https://github.com/wultra/activation-spawn-apple-release/blob/3.2.0/Package.swift), [podspec](https://github.com/wultra/activation-spawn-apple-release/blob/3.2.0/WultraActivationSpawn.podspec) |
+| [3.2.x](https://github.com/wultra/activation-spawn-apple-release/tree/3.2.1) | [1.9.0](https://github.com/wultra/powerauth-mobile-sdk/tree/1.9.0) or later in 1.9.x | [Package.swift](https://github.com/wultra/activation-spawn-apple-release/blob/3.2.1/Package.swift), [podspec](https://github.com/wultra/activation-spawn-apple-release/blob/3.2.1/WultraActivationSpawn.podspec) |
 | [4.0.x](https://github.com/wultra/activation-spawn-apple-release/tree/4.0.0) | [2.0.0](https://github.com/wultra/powerauth-mobile-sdk/tree/2.0.0) or later in 2.0.x | [Package.swift](https://github.com/wultra/activation-spawn-apple-release/blob/4.0.0/Package.swift), [podspec](https://github.com/wultra/activation-spawn-apple-release/blob/4.0.0/WultraActivationSpawn.podspec) |
+| [5.0.x](https://github.com/wultra/activation-spawn-apple-release/tree/5.0.0) | [2.0.0](https://github.com/wultra/powerauth-mobile-sdk/tree/2.0.0) or later in 2.0.x | [Package.swift](https://github.com/wultra/activation-spawn-apple-release/blob/5.0.0/Package.swift), [podspec](https://github.com/wultra/activation-spawn-apple-release/blob/5.0.0/WultraActivationSpawn.podspec) |
 
 ## [Activation Spawn SDK for JavaScript](https://github.com/wultra/activation-spawn-js)
 
@@ -96,7 +97,7 @@ The public installation docs list PowerAuth JS SDK and PowerAuth Networking JS a
 
 | Release<img width=450 height=0> | Required PowerAuth Mobile SDK<img width=450 height=0> | Evidence<img width=2000 height=0> |
 |---|---|---|
-| [1.3.x](https://github.com/wultra/digital-onboarding-apple/tree/1.3.0) – [2.0.x](https://github.com/wultra/digital-onboarding-apple/tree/2.0.1) | [1.9.0](https://github.com/wultra/powerauth-mobile-sdk/tree/1.9.0) or later in 1.9.x | [Package.swift](https://github.com/wultra/digital-onboarding-apple/blob/1.3.0/Package.swift), [podspec](https://github.com/wultra/digital-onboarding-apple/blob/1.3.0/WultraDigitalOnboarding.podspec) |
+| [2.0.x](https://github.com/wultra/digital-onboarding-apple/tree/2.0.0) | [1.9.0](https://github.com/wultra/powerauth-mobile-sdk/tree/1.9.0) or later in 1.9.x | [Package.swift](https://github.com/wultra/digital-onboarding-apple/blob/2.0.0/Package.swift), [podspec](https://github.com/wultra/digital-onboarding-apple/blob/2.0.0/WultraDigitalOnboarding.podspec) |
 | [3.0.x](https://github.com/wultra/digital-onboarding-apple/tree/3.0.0) – [3.1.x](https://github.com/wultra/digital-onboarding-apple/tree/3.1.1) | [2.0.0](https://github.com/wultra/powerauth-mobile-sdk/tree/2.0.0) or later in 2.0.x | [Package.swift](https://github.com/wultra/digital-onboarding-apple/blob/3.0.0/Package.swift), [podspec](https://github.com/wultra/digital-onboarding-apple/blob/3.0.0/WultraDigitalOnboarding.podspec) |
 
 ## [Digital Onboarding SDK for JavaScript](https://github.com/wultra/digital-onboarding-js)
@@ -119,7 +120,6 @@ Cordova dependency is indirect through PowerAuth JS SDK.
 
 | Release<img width=450 height=0> | Required PowerAuth Mobile SDK<img width=450 height=0> | Evidence<img width=2000 height=0> |
 |---|---|---|
-| [1.5.x](https://github.com/wultra/networking-apple/tree/1.5.0) | [1.9.0](https://github.com/wultra/powerauth-mobile-sdk/tree/1.9.0) or later in 1.9.x | [Package.swift](https://github.com/wultra/networking-apple/blob/1.5.0/Package.swift), [podspec](https://github.com/wultra/networking-apple/blob/1.5.0/WultraPowerAuthNetworking.podspec) |
 | [1.5.x](https://github.com/wultra/networking-apple/tree/1.5.1) – [1.5.x](https://github.com/wultra/networking-apple/tree/1.5.2) | [1.9.2](https://github.com/wultra/powerauth-mobile-sdk/tree/1.9.2) or later in 1.9.x | [Package.swift](https://github.com/wultra/networking-apple/blob/1.5.1/Package.swift), [podspec](https://github.com/wultra/networking-apple/blob/1.5.1/WultraPowerAuthNetworking.podspec) |
 | [2.0.x](https://github.com/wultra/networking-apple/tree/2.0.0) – [2.1.x](https://github.com/wultra/networking-apple/tree/2.1.0) | [2.0.0](https://github.com/wultra/powerauth-mobile-sdk/tree/2.0.0) or later in 2.0.x | [Package.swift](https://github.com/wultra/networking-apple/blob/2.0.0/Package.swift), [podspec](https://github.com/wultra/networking-apple/blob/2.0.0/WultraPowerAuthNetworking.podspec) |
 
@@ -132,4 +132,4 @@ The wrapper's native dependency is through PowerAuth JS SDK; `^4.1.0` allows the
 | [1.0.x](https://github.com/wultra/networking-js/tree/1.0.0) – [1.0.x](https://github.com/wultra/networking-js/tree/1.0.1) | Minimum [1.9.4](https://github.com/wultra/powerauth-mobile-sdk/tree/1.9.4) in 1.9.x, via PowerAuth JS SDK 4.1.0 | [Cordova package.json](https://github.com/wultra/networking-js/blob/1.0.0/packages/lib-cordova/package.json), [PowerAuth JS Android](https://github.com/wultra/react-native-powerauth-mobile-sdk/blob/4.1.0/android/build.gradle), [Apple podspec](https://github.com/wultra/react-native-powerauth-mobile-sdk/blob/4.1.0/react-native-powerauth-mobile-sdk.podspec) |
 
 
-> The release window is inclusive: 2024-09-23 through 2026-09-23
+> The release window is inclusive: 2024-10-07 through 2026-10-07
