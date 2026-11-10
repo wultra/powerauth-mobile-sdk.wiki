@@ -1,4 +1,4 @@
-> Last changed: 2026-10-21
+> Last changed: 2026-11-10
 
 This matrix covers Wultra mobile-library catalog entries that declare or document a direct, optional, or transitive dependency on PowerAuth Mobile SDK. It includes stable releases published in the previous two years and selected beta releases, which are labeled explicitly. Each SDK name links to its repository; release entries link to public release tags, and evidence links to the dependency manifests or documentation used.
 
@@ -98,13 +98,13 @@ PowerAuth is optional: the basic artifact can be used without it. The published 
 
 ## [Activation Spawn SDK for Apple](https://github.com/wultra/activation-spawn-apple)
 
-PowerAuth is part of the Full integration; the Basic subspec does not depend on it. Both variants depend on [Device Fingerprint for Apple 2.0.0](https://github.com/wultra/device-fingerprint-apple-release/tree/2.0.0); Device Fingerprint 2.0.0 requires iOS 15, tvOS 15, watchOS 9, and macOS 12, while Activation Spawn itself targets iOS 15. The Full integration also depends on [PowerAuth Networking for Apple](https://github.com/wultra/networking-apple) starting at 2.0.0.
+PowerAuth is part of the Full integration; the Basic subspec does not depend on it. Both variants use Device Fingerprint 1.4.x for Activation Spawn 3.2.x–4.0.x and 2.x, starting from 2.0.0, for 5.0.x; Device Fingerprint 2.0.0 requires iOS 15, tvOS 15, watchOS 9, and macOS 12. The Full integration uses PowerAuth Networking for Apple 1.5.x for Activation Spawn 3.2.x–3.3.x, 2.0.x for 4.0.x, and 2.x starting from 2.0.0 for 5.0.x. The Swift Package manifests set minimum iOS versions to 12 for 3.2.x, 15 for 3.3.x, 13 for 4.0.x, and 15 for 5.0.x.
 
 | Release<img width=550 height=0> | Required Native SDK<img width=650 height=0> | Evidence<img width=2000 height=0> |
 |---|---|---|
 | [5.0.x](https://github.com/wultra/activation-spawn-apple-release/tree/5.0.0) | [2.0.0](https://github.com/wultra/powerauth-mobile-sdk/tree/2.0.0) or later in 2.0.x | [Package.swift](https://github.com/wultra/activation-spawn-apple-release/blob/5.0.0/Package.swift), [podspec](https://github.com/wultra/activation-spawn-apple-release/blob/5.0.0/WultraActivationSpawn.podspec) |
 | [4.0.x](https://github.com/wultra/activation-spawn-apple-release/tree/4.0.0) | [2.0.0](https://github.com/wultra/powerauth-mobile-sdk/tree/2.0.0) or later in 2.0.x | [Package.swift](https://github.com/wultra/activation-spawn-apple-release/blob/4.0.0/Package.swift), [podspec](https://github.com/wultra/activation-spawn-apple-release/blob/4.0.0/WultraActivationSpawn.podspec) |
-| [3.2.x](https://github.com/wultra/activation-spawn-apple-release/tree/3.2.1) | [1.9.0](https://github.com/wultra/powerauth-mobile-sdk/tree/1.9.0) or later in 1.9.x | [Package.swift](https://github.com/wultra/activation-spawn-apple-release/blob/3.2.1/Package.swift), [podspec](https://github.com/wultra/activation-spawn-apple-release/blob/3.2.1/WultraActivationSpawn.podspec) |
+| [3.2.x](https://github.com/wultra/activation-spawn-apple-release/tree/3.2.1) – [3.3.x](https://github.com/wultra/activation-spawn-apple-release/tree/3.3.0) | [1.9.0](https://github.com/wultra/powerauth-mobile-sdk/tree/1.9.0) or later in 1.9.x | [Package.swift](https://github.com/wultra/activation-spawn-apple-release/blob/3.3.0/Package.swift), [podspec](https://github.com/wultra/activation-spawn-apple-release/blob/3.3.0/WultraActivationSpawn.podspec) |
 
 [Activation Spawn SDK for Apple documentation on developer portal](https://developers.wultra.com/components/activation-spawn-apple/)
 
