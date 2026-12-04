@@ -1,6 +1,6 @@
-> Last changed: 2026-11-22
+> Last changed: 2026-12-04
 
-This matrix covers Wultra mobile-library catalog entries that declare or document a direct, optional, or transitive dependency on PowerAuth Mobile SDK. It includes stable releases published in the previous two years and selected beta releases, which are labeled explicitly. Each SDK name links to its repository; release entries link to public release tags, and evidence links to the dependency manifests or documentation used.
+This matrix covers Wultra mobile-library catalog entries that declare or document a direct, optional, or transitive dependency on PowerAuth Mobile SDK. It includes stable releases published in the previous two years and selected beta releases, which are labeled explicitly. Each SDK name links to its repository; release entries link to release tags or public changelogs, and evidence links to the dependency manifests or documentation used.
 
 **Interpretation:** These are dependency declarations/baselines, not a claim that every combination was independently tested. Gradle `compileOnly`, Swift Package Manager `upToNextMinor`, CocoaPods `~>`, and JavaScript semver dependencies have different meanings. See the notes below. A linked PowerAuth tag is the declared baseline/floor; it is not necessarily a maximum compatible version.
 
@@ -37,6 +37,7 @@ This matrix covers Wultra mobile-library catalog entries that declare or documen
 
 | Release<img width=550 height=0> | Required Native SDK<img width=650 height=0> | Evidence<img width=2000 height=0> |
 |---|---|---|
+| [4.0.x](https://github.com/wultra/mtoken-sdk-ios/tree/4.0.0) | [2.1.0](https://github.com/wultra/powerauth-mobile-sdk/tree/2.1.0) or later in 2.1.x | [Package.swift](https://github.com/wultra/mtoken-sdk-ios/blob/4.0.0/Package.swift), [podspec](https://github.com/wultra/mtoken-sdk-ios/blob/4.0.0/WultraMobileTokenSDK.podspec) |
 | [3.0.x](https://github.com/wultra/mtoken-sdk-ios/tree/3.0.0) – [3.1.x](https://github.com/wultra/mtoken-sdk-ios/tree/3.1.0) | [2.0.0](https://github.com/wultra/powerauth-mobile-sdk/tree/2.0.0) or later in 2.0.x | [Package.swift](https://github.com/wultra/mtoken-sdk-ios/blob/3.1.0/Package.swift), [podspec](https://github.com/wultra/mtoken-sdk-ios/blob/3.1.0/WultraMobileTokenSDK.podspec) |
 | [2.5.x](https://github.com/wultra/mtoken-sdk-ios/tree/2.5.0) | [1.9.6](https://github.com/wultra/powerauth-mobile-sdk/tree/1.9.6) or later in 1.9.x | [Package.swift](https://github.com/wultra/mtoken-sdk-ios/blob/2.5.0/Package.swift), [podspec](https://github.com/wultra/mtoken-sdk-ios/blob/2.5.0/WultraMobileTokenSDK.podspec) |
 | [2.3.x](https://github.com/wultra/mtoken-sdk-ios/tree/2.3.0) – [2.4.x](https://github.com/wultra/mtoken-sdk-ios/tree/2.4.0) | SPM [1.9.2](https://github.com/wultra/powerauth-mobile-sdk/tree/1.9.2); CocoaPods [1.9.5](https://github.com/wultra/powerauth-mobile-sdk/tree/1.9.5) or later in 1.9.x | [Package.swift](https://github.com/wultra/mtoken-sdk-ios/blob/2.3.0/Package.swift), [podspec](https://github.com/wultra/mtoken-sdk-ios/blob/2.3.0/WultraMobileTokenSDK.podspec) |
@@ -51,6 +52,7 @@ This matrix covers Wultra mobile-library catalog entries that declare or documen
 
 | Release<img width=550 height=0> | Required Native SDK<img width=650 height=0> | Evidence<img width=2000 height=0> |
 |---|---|---|
+| [4.0.x](https://github.com/wultra/mtoken-sdk-android/tree/4.0.0) | [2.1.0](https://github.com/wultra/powerauth-mobile-sdk/tree/2.1.0) (Gradle compile baseline) | [Gradle](https://github.com/wultra/mtoken-sdk-android/blob/4.0.0/library/build.gradle.kts) |
 | [3.0.x](https://github.com/wultra/mtoken-sdk-android/tree/3.0.0) | [2.0.0](https://github.com/wultra/powerauth-mobile-sdk/tree/2.0.0) | [Gradle](https://github.com/wultra/mtoken-sdk-android/blob/3.0.0/library/build.gradle.kts) |
 | [2.3.x](https://github.com/wultra/mtoken-sdk-android/tree/2.3.0) – [2.5.x](https://github.com/wultra/mtoken-sdk-android/tree/2.5.0) | [1.9.5](https://github.com/wultra/powerauth-mobile-sdk/tree/1.9.5) | [Gradle](https://github.com/wultra/mtoken-sdk-android/blob/2.3.0/library/build.gradle.kts) |
 | [2.0.x](https://github.com/wultra/mtoken-sdk-android/tree/2.0.0) – [2.2.x](https://github.com/wultra/mtoken-sdk-android/tree/2.2.1) | [1.9.2](https://github.com/wultra/powerauth-mobile-sdk/tree/1.9.2) | [Gradle](https://github.com/wultra/mtoken-sdk-android/blob/2.0.0/library/build.gradle.kts) |
@@ -116,10 +118,11 @@ PowerAuth is part of the Full integration; the Basic subspec does not depend on 
 
 ## [Activation Spawn SDK for JavaScript](https://github.com/wultra/activation-spawn-js)
 
-The public installation docs list PowerAuth JS SDK and PowerAuth Networking JS as dependencies, but do not pin their versions. The release's dependency manifests are not public, so a PowerAuth version cannot be substantiated from public evidence.
+The public 1.0.x installation docs list PowerAuth JS SDK and PowerAuth Networking JS as dependencies, but do not pin their versions. The 1.0.x release's dependency manifests are not public, so a PowerAuth version cannot be substantiated from public evidence. The 2.0.x public documentation specifies PowerAuth JS SDK 5.0.0 and PowerAuth Networking JS 2.0.0.
 
 | Release<img width=550 height=0> | Required Native SDK<img width=650 height=0> | Evidence<img width=2000 height=0> |
 |---|---|---|
+| [2.0.x](https://developers.wultra.com/components/activation-spawn-js/2.0.x/documentation/Changelog) | [2.1.0](https://github.com/wultra/powerauth-mobile-sdk/tree/2.1.0) or later in 2.1.x, via PowerAuth JS SDK 5.0.0 | [Public installation and dependency list](https://developers.wultra.com/components/activation-spawn-js/2.0.x/documentation/Installation), [PowerAuth JS Android](https://github.com/wultra/react-native-powerauth-mobile-sdk/blob/5.0.0/packages/lib-cordova/android/build.gradle), [Apple Package.swift](https://github.com/wultra/react-native-powerauth-mobile-sdk/blob/5.0.0/packages/lib-cordova/Package.swift) |
 | [1.0.x](https://github.com/wultra/activation-spawn-js/tree/1.0.0) | Not publicly pinned; indirect, platform-specific dependency | [Public installation and dependency list](https://developers.wultra.com/components/activation-spawn-js/1.0.x/documentation/Installation) |
 
 [Activation Spawn SDK for JavaScript documentation on developer portal](https://developers.wultra.com/components/activation-spawn-js/)
@@ -130,6 +133,7 @@ The public installation docs list PowerAuth JS SDK and PowerAuth Networking JS a
 
 | Release<img width=550 height=0> | Required Native SDK<img width=650 height=0> | Evidence<img width=2000 height=0> |
 |---|---|---|
+| [3.2.x](https://github.com/wultra/digital-onboarding-android/tree/3.2.0) | [2.1.0](https://github.com/wultra/powerauth-mobile-sdk/tree/2.1.0) (Gradle compile baseline) | [Gradle](https://github.com/wultra/digital-onboarding-android/blob/3.2.0/library/build.gradle.kts) |
 | [3.1.x](https://github.com/wultra/digital-onboarding-android/tree/3.1.1) | [2.0.1](https://github.com/wultra/powerauth-mobile-sdk/tree/2.0.1) | [Gradle](https://github.com/wultra/digital-onboarding-android/blob/3.1.1/library/build.gradle.kts) |
 | [3.0.x](https://github.com/wultra/digital-onboarding-android/tree/3.0.0) – [3.1.x](https://github.com/wultra/digital-onboarding-android/tree/3.1.0) (through 3.1.0) | [2.0.0](https://github.com/wultra/powerauth-mobile-sdk/tree/2.0.0) | [Gradle](https://github.com/wultra/digital-onboarding-android/blob/3.0.0/library/build.gradle.kts) |
 | [2.0.x](https://github.com/wultra/digital-onboarding-android/tree/2.0.0) – [2.0.x](https://github.com/wultra/digital-onboarding-android/tree/2.0.1) | [1.9.6](https://github.com/wultra/powerauth-mobile-sdk/tree/1.9.6) | [Gradle](https://github.com/wultra/digital-onboarding-android/blob/2.0.1/library/build.gradle.kts) |
@@ -142,6 +146,7 @@ The public installation docs list PowerAuth JS SDK and PowerAuth Networking JS a
 
 | Release<img width=550 height=0> | Required Native SDK<img width=650 height=0> | Evidence<img width=2000 height=0> |
 |---|---|---|
+| [4.0.x](https://github.com/wultra/digital-onboarding-apple/tree/4.0.0) | [2.1.0](https://github.com/wultra/powerauth-mobile-sdk/tree/2.1.0); Networking 3.0.0 requires 2.1.x | [Package.swift](https://github.com/wultra/digital-onboarding-apple/blob/4.0.0/Package.swift), [podspec](https://github.com/wultra/digital-onboarding-apple/blob/4.0.0/WultraDigitalOnboarding.podspec), [Networking Package.swift](https://github.com/wultra/networking-apple/blob/3.0.0/Package.swift), [Networking podspec](https://github.com/wultra/networking-apple/blob/3.0.0/WultraPowerAuthNetworking.podspec) |
 | [3.0.x](https://github.com/wultra/digital-onboarding-apple/tree/3.0.0) – [3.1.x](https://github.com/wultra/digital-onboarding-apple/tree/3.1.1) | [2.0.0](https://github.com/wultra/powerauth-mobile-sdk/tree/2.0.0) or later in 2.0.x | [Package.swift](https://github.com/wultra/digital-onboarding-apple/blob/3.1.1/Package.swift), [podspec](https://github.com/wultra/digital-onboarding-apple/blob/3.1.1/WultraDigitalOnboarding.podspec) |
 | [2.0.x](https://github.com/wultra/digital-onboarding-apple/tree/2.0.0) – [2.0.x](https://github.com/wultra/digital-onboarding-apple/tree/2.0.1) | [1.9.0](https://github.com/wultra/powerauth-mobile-sdk/tree/1.9.0) or later in 1.9.x | [Package.swift](https://github.com/wultra/digital-onboarding-apple/blob/2.0.1/Package.swift), [podspec](https://github.com/wultra/digital-onboarding-apple/blob/2.0.1/WultraDigitalOnboarding.podspec) |
 
@@ -167,6 +172,7 @@ Cordova dependency is indirect through PowerAuth JS SDK.
 
 | Release<img width=550 height=0> | Required Native SDK<img width=650 height=0> | Evidence<img width=2000 height=0> |
 |---|---|---|
+| [3.0.x](https://github.com/wultra/networking-android/tree/3.0.0) | [2.1.0](https://github.com/wultra/powerauth-mobile-sdk/tree/2.1.0) or later in 2.1.x (Gradle compile baseline) | [Gradle](https://github.com/wultra/networking-android/blob/3.0.0/library/build.gradle.kts) |
 | [2.0.x](https://github.com/wultra/networking-android/tree/2.0.0) | [2.0.0](https://github.com/wultra/powerauth-mobile-sdk/tree/2.0.0) | [Gradle](https://github.com/wultra/networking-android/blob/2.0.0/library/build.gradle.kts) |
 | [1.5.x](https://github.com/wultra/networking-android/tree/1.5.1) | [1.9.2](https://github.com/wultra/powerauth-mobile-sdk/tree/1.9.2) | [Gradle](https://github.com/wultra/networking-android/blob/1.5.1/library/build.gradle.kts) |
 
@@ -178,6 +184,7 @@ Cordova dependency is indirect through PowerAuth JS SDK.
 
 | Release<img width=550 height=0> | Required Native SDK<img width=650 height=0> | Evidence<img width=2000 height=0> |
 |---|---|---|
+| [3.0.x](https://github.com/wultra/networking-apple/tree/3.0.0) | [2.1.0](https://github.com/wultra/powerauth-mobile-sdk/tree/2.1.0) or later in 2.1.x | [Package.swift](https://github.com/wultra/networking-apple/blob/3.0.0/Package.swift), [podspec](https://github.com/wultra/networking-apple/blob/3.0.0/WultraPowerAuthNetworking.podspec) |
 | [2.0.x](https://github.com/wultra/networking-apple/tree/2.0.0) – [2.1.x](https://github.com/wultra/networking-apple/tree/2.1.0) | [2.0.0](https://github.com/wultra/powerauth-mobile-sdk/tree/2.0.0) or later in 2.0.x | [Package.swift](https://github.com/wultra/networking-apple/blob/2.1.0/Package.swift), [podspec](https://github.com/wultra/networking-apple/blob/2.1.0/WultraPowerAuthNetworking.podspec) |
 | [1.5.x](https://github.com/wultra/networking-apple/tree/1.5.1) – [1.5.x](https://github.com/wultra/networking-apple/tree/1.5.2) | [1.9.2](https://github.com/wultra/powerauth-mobile-sdk/tree/1.9.2) or later in 1.9.x | [Package.swift](https://github.com/wultra/networking-apple/blob/1.5.1/Package.swift), [podspec](https://github.com/wultra/networking-apple/blob/1.5.1/WultraPowerAuthNetworking.podspec) |
 
